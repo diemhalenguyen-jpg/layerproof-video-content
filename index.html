@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layer by Layer</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #fff; -webkit-font-smoothing: antialiased; }
+    button:focus, input:focus, textarea:focus, select:focus { outline: none; }
+    textarea { font-family: inherit; }
+  </style>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+const { useState, useEffect } = React;
+
+// ── CONTENT DATA ─────────────────────────────────────
+const contentData = {
+  "sparks": [
+    {
+      "spark": "Costco keeps the hot dog at $1.50 as a loss leader — pricing psychology angle?",
+      "tags": ["pricing", "consumer-psychology"],
+      "added": "2026-03-22"
+    },
+    {
+      "spark": "Duolingo's unhinged TikTok strategy — brand voice risk-taking",
+      "tags": ["brand-voice", "social-media"],
+      "added": "2026-03-22"
+    }
+  ],
+  "episodes": [
+    {
+      "ep": 1,
+      "status": "final",
+      "pillar": "🧠",
+      "pillarName": "Consumer Psychology",
+      "angle": "Myth Busting",
+      "concept": "Customer insight",
+      "brand": "Nike - Just Do It",
+      "tags": ["branding", "advertising", "turnaround"],
+      "notes": "",
+      "hook": "Nike was losing to Reebok in the 80s. One campaign changed everything.",
+      "story": "By the late 1980s, Reebok was outselling Nike in the US sneaker market. Nike was marketing performance specs. Reebok was winning with fashion and lifestyle. Nike needed a new direction.",
+      "transition": "Then ad agency Wieden+Kennedy found an unexpected source of inspiration.",
+      "insight": "Dan Wieden, co-founder of the agency, was inspired by the last words of death row inmate Gary Gilmore: \"Let's do it.\" He changed it to \"Just Do It\" -- a line that captured the inner battle of showing up, not the shoe itself. Nike's share of the US sport-shoe market went from 18% to 43%, and worldwide sales grew from $877M to $9.2B over the next decade.",
+      "lesson": "A great campaign doesn't describe the product. It captures the feeling the customer is already having -- and gives it a name.",
+      "refs": ["ref-nike-wiki", "ref-nike-nyt"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 2,
+      "status": "final",
+      "pillar": "📣",
+      "pillarName": "Marketing Strategy",
+      "angle": "Hot Take",
+      "concept": "Positioning",
+      "brand": "Southwest Airlines",
+      "tags": ["positioning", "differentiation", "airlines"],
+      "notes": "",
+      "hook": "Southwest Airlines made billions by removing everything other airlines offered.",
+      "story": "In 1971, Southwest launched with a radical strategy: no assigned seats, no first class, no meals, and a simple point-to-point route network. Every other airline was competing by adding more services. Southwest did the opposite.",
+      "transition": "But here's what made it work.",
+      "insight": "Southwest didn't position themselves as a budget airline. They positioned as \"the freedom to fly\" -- making air travel as easy and cheap as driving. Every decision -- one plane type, point-to-point routes, 10-minute turnarounds -- served that one position. They weren't offering less. They were offering clarity.",
+      "lesson": "Strong positioning means choosing what to remove, not what to add. If you can't describe what makes you different in one sentence, your customer can't either.",
+      "refs": ["ref-southwest"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 3,
+      "status": "final",
+      "pillar": "🤖",
+      "pillarName": "AI in Marketing",
+      "angle": "Big Mistake Alert",
+      "concept": "AI slop",
+      "brand": "Sports Illustrated scandal",
+      "tags": ["ai-trust", "content-quality", "scandal"],
+      "notes": "",
+      "hook": "Sports Illustrated published AI-written articles with fake author profiles. Readers noticed.",
+      "story": "In 2023, Sports Illustrated was caught publishing some AI-generated product review articles under fake author names with AI-generated headshots. After Futurism reported the story, SI removed the articles.",
+      "transition": "And Sports Illustrated isn't alone. This same mistake is happening quietly across thousands of brands.",
+      "insight": "The problem wasn't using AI. It was using AI as a finished product instead of a starting point. The articles had no real expertise, no specific details, no voice. The brands using AI well do the opposite -- they use AI to generate raw material, then add human judgment, real experience, and genuine voice on top.",
+      "lesson": "Use AI to brainstorm and outline. But the final version needs your real experience and honest voice -- because your audience can tell the difference.",
+      "refs": ["ref-si-pbs", "ref-si-cnn"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 4,
+      "status": "final",
+      "pillar": "🧠",
+      "pillarName": "Consumer Psychology",
+      "angle": "Before You Start",
+      "concept": "Decoy effect",
+      "brand": "Economist experiment (Dan Ariely)",
+      "tags": ["pricing", "behavioral-economics", "experiments"],
+      "notes": "",
+      "hook": "A pricing experiment using Economist subscriptions changed how businesses think about pricing.",
+      "story": "Behavioral economist Dan Ariely ran an experiment with MIT students using Economist subscription options: web-only for $59, or print+web for $125. Most students picked the cheaper option. Then he added a third: print-only for $125 -- the same price as print+web.",
+      "transition": "What happened next surprised even the researchers.",
+      "insight": "In the experiment, 84 out of 100 students chose print+web -- up from 32 without the third option. The print-only option wasn't meant to sell. It gave students a clear reference point to compare. This is the Decoy Effect. It helps people make confident decisions -- when options are clearly comparable, people feel better about their choice.",
+      "lesson": "Before you set your pricing, check: are you giving customers enough context to compare? A well-designed pricing page doesn't pressure -- it clarifies.",
+      "refs": ["ref-ariely"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 5,
+      "status": "final",
+      "pillar": "📣",
+      "pillarName": "Marketing Strategy",
+      "angle": "What No One Tells You",
+      "concept": "Volume vs. targeting",
+      "brand": "Alex Hormozi",
+      "tags": ["content-strategy", "audience-building", "data-driven"],
+      "notes": "",
+      "hook": "Alex Hormozi grew millions of followers by posting constantly. Then his data showed it wasn't working.",
+      "story": "In 2022-2023, Alex Hormozi committed to extreme content volume -- posting multiple pieces every day across every platform. His audience grew into the millions. From the outside, it looked like a massive success.",
+      "transition": "But then Hormozi looked at the numbers that actually mattered -- and made a major change.",
+      "insight": "Despite the audience growth, Hormozi wasn't seeing revenue growth. He'd been chasing views instead of reaching the right people. So he ran a 30-day test: shifted from entertainment to education, from broad topics to business-only, from shorts to long-form. The result: fewer total views, but 25% more comments per view, 24.6% higher subscriber conversion, 26% more opt-ins per week, and doubled book sales.",
+      "lesson": "Volume matters -- you need enough output for the algorithm to find your audience. But volume without targeting builds the wrong audience. Make sure you're reaching the people who actually buy.",
+      "refs": ["ref-hormozi"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 6,
+      "status": "final",
+      "pillar": "⚙️",
+      "pillarName": "Workflow Automation",
+      "angle": "Myth Busting",
+      "concept": "On-platform lead capture",
+      "brand": "Manychat creators",
+      "tags": ["automation", "lead-generation", "social-media"],
+      "notes": "",
+      "hook": "Creators who switched from \"link in bio\" to comment-triggered DMs saw dramatically better results.",
+      "story": "For years, the standard playbook was: post content, say \"link in bio,\" hope people click through. But creators started noticing that posts with external links consistently got less reach. Platforms want users to stay on the app.",
+      "transition": "Then a different approach started spreading -- and creators reported significantly higher engagement and leads.",
+      "insight": "Instead of \"link in bio,\" the CTA became \"comment GUIDE and I'll send it to you.\" Tools like Manychat automate the DM delivery. The post gets more comments -- which signals engagement to the algorithm -- and the link is delivered privately. Higher reach, more leads, and the audience stays on the platform.",
+      "lesson": "Work with the algorithm instead of against it. If your lead capture sends people off-platform, you're trading reach for clicks -- and losing both.",
+      "refs": ["ref-manychat", "ref-creatorflow"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 7,
+      "status": "final",
+      "pillar": "🤖",
+      "pillarName": "AI in Marketing",
+      "angle": "Hot Take",
+      "concept": "AI trust risk",
+      "brand": "CNET AI scandal",
+      "tags": ["ai-trust", "credibility", "scandal"],
+      "notes": "",
+      "hook": "CNET used AI to write financial advice without telling readers. The backlash damaged decades of trust.",
+      "story": "In early 2023, CNET -- a trusted tech publication since 1994 -- quietly published AI-generated financial explainer articles. No disclosure. The articles contained factual errors, including mistakes about compound interest. Journalists at Futurism broke the story.",
+      "transition": "But the biggest damage wasn't the errors. It was what happened to reader trust.",
+      "insight": "CNET had to issue substantial corrections on many articles. The backlash damaged reader trust built over decades. The lesson: AI as a replacement for expertise erodes trust. AI as an assistant to expertise builds speed. The difference is whether a real human reviews and stands behind the output.",
+      "lesson": "Use AI to go faster, not to skip the work. The moment you publish something no human has genuinely reviewed, you're gambling your credibility.",
+      "refs": ["ref-cnet-cnn", "ref-cnet-cbs"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 8,
+      "status": "final",
+      "pillar": "🧠",
+      "pillarName": "Consumer Psychology",
+      "angle": "Big Mistake Alert",
+      "concept": "Latent vs. acknowledged pain",
+      "brand": "Listerine halitosis campaign",
+      "tags": ["pain-points", "demand-creation", "historical"],
+      "notes": "",
+      "hook": "Listerine coined the term \"halitosis\" to sell mouthwash. It worked for decades.",
+      "story": "In the 1880s, Listerine was a surgical antiseptic. Then Jordan Wheat Lambert saw a consumer marketing opportunity. He combined the Latin word for breath (\"halitus\") with the medical suffix (\"-osis\") to create \"halitosis.\" In the 1920s, Listerine ads turned everyday bad breath into a quasi-medical condition. Their famous ad: \"always a bridesmaid, never a bride.\"",
+      "transition": "Listerine didn't invent mouthwash. They made an invisible problem feel urgent.",
+      "insight": "This is the difference between latent pain and acknowledged pain. Latent pain is a problem people tolerate. Acknowledged pain is a problem they feel urgently enough to solve. Listerine's approach was manipulative by today's standards -- they manufactured shame. But the underlying principle can be used honestly: help customers see the real cost of a problem they're already tolerating.",
+      "lesson": "The ethical version: don't invent problems. But if your customer has a real problem they're minimizing, help them see what it's actually costing them -- honestly.",
+      "refs": ["ref-listerine", "ref-smithsonian"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 9,
+      "status": "final",
+      "pillar": "📣",
+      "pillarName": "Marketing Strategy",
+      "angle": "Hot Take",
+      "concept": "Psychographics",
+      "brand": "Liquid Death",
+      "tags": ["branding", "targeting", "counterculture"],
+      "notes": "",
+      "hook": "Liquid Death sells water for $2 a can. Their target audience isn't \"everyone who's thirsty.\"",
+      "story": "Liquid Death launched in 2019 selling canned water. Instead of targeting \"health-conscious adults,\" they targeted punk and metal fans who wanted to feel rebellious at parties without drinking alcohol. Their cans look like beer. Their ads look like horror movies.",
+      "transition": "Every marketing textbook would call this strategy insane. But here's what happened.",
+      "insight": "Liquid Death reached a reported $1.4 billion valuation. By narrowing to an extreme psychographic -- people who identify as counterculture -- they created a brand people don't just buy, they wear. When you speak to everyone, you sound boring. When you speak to someone specific, you sound like you understand them.",
+      "lesson": "Write down the values, beliefs, and identity of your single best customer. Your next piece of content should speak to that person alone.",
+      "refs": ["ref-liquid-death"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 10,
+      "status": "final",
+      "pillar": "⚙️",
+      "pillarName": "Workflow Automation",
+      "angle": "What No One Tells You",
+      "concept": "Systems over willpower",
+      "brand": "McDonald's operations",
+      "tags": ["systems", "consistency", "operations"],
+      "notes": "",
+      "hook": "A teenager in their first job can run a McDonald's shift. That's not luck -- it's a system.",
+      "story": "McDonald's employs millions of people worldwide, many in their first job. Yet a Big Mac tastes the same in Tokyo, Toronto, and Tucson. Ray Kroc didn't build a burger company -- he built a system so detailed that even a brand-new employee can follow it.",
+      "transition": "And this exact principle is why your content calendar keeps dying.",
+      "insight": "Most creators rely on willpower to post consistently. When motivation dips, output dies. McDonald's solved this: you don't build for your best day, you build for your worst. A content system means topics are pre-decided, formats are templated, and publishing is scheduled. The system runs even when you're tired.",
+      "lesson": "If your marketing only works when you're motivated, it's not a system -- it's a wish. Build a workflow that a tired version of you could follow on autopilot.",
+      "refs": ["ref-mcdonalds-va", "ref-mcdonalds-agile"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 11,
+      "status": "final",
+      "pillar": "🤖",
+      "pillarName": "AI in Marketing",
+      "angle": "Myth Busting",
+      "concept": "Search everywhere",
+      "brand": "TikTok vs Google",
+      "tags": ["seo", "platform-strategy", "search"],
+      "notes": "",
+      "hook": "For local searches like restaurants, nearly 40% of young people start on TikTok, not Google.",
+      "story": "For 20 years, \"SEO\" meant rank on Google. Then Google's own SVP Prabhakar Raghavan revealed internal research: for queries like \"where to eat lunch,\" around 40% of US users aged 18-24 go to TikTok or Instagram instead of Google Search or Maps. Separately, a Semrush study found roughly 25.6% of desktop Google searches end with zero clicks.",
+      "transition": "And most brands are still optimizing for one platform only.",
+      "insight": "The brands adapting fastest think of it as Search Everywhere Optimization -- making content findable wherever people look. The same insight can be a blog post for Google, a 60-second TikTok for social search, and a structured answer for AI engines. The format changes. The knowledge stays the same.",
+      "lesson": "Your best content should exist on every platform where your customer searches. Same insight, different shape.",
+      "refs": ["ref-google-tiktok", "ref-semrush"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 12,
+      "status": "final",
+      "pillar": "🧠",
+      "pillarName": "Consumer Psychology",
+      "angle": "Mini Training",
+      "concept": "Mere exposure + Rule of 7",
+      "brand": "Coca-Cola ads",
+      "tags": ["brand-awareness", "repetition", "trust"],
+      "notes": "",
+      "hook": "Coca-Cola spends around $4 billion a year on ads for a product everyone already knows. Here's why.",
+      "story": "Coca-Cola has near-100% brand awareness worldwide. Everyone knows what it is. Yet they've spent around $4 billion per year on advertising in recent years. On the surface, this looks wasteful.",
+      "transition": "But Coca-Cola isn't selling awareness. They're selling familiarity.",
+      "insight": "This is the Mere Exposure Effect -- the more often you encounter something, the more you prefer it. It's not persuasion -- it's recognition. \"Processing fluency\" means familiar things feel easier to think about, and our brains interpret that ease as trust. The Rule of Seven: people typically need 7+ encounters before they buy. Most small brands give up after 2.",
+      "lesson": "Your first posts aren't supposed to convert. They're supposed to exist. Visibility is the job. Trust is the result.",
+      "refs": ["ref-coke-investopedia"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 13,
+      "status": "final",
+      "pillar": "📣",
+      "pillarName": "Marketing Strategy",
+      "angle": "Big Mistake Alert",
+      "concept": "1-to-7 content formula",
+      "brand": "Gary Vee content model",
+      "tags": ["content-repurposing", "efficiency", "frameworks"],
+      "notes": "",
+      "hook": "Gary Vee's team turns one keynote into 30+ pieces of content. Most creators start from scratch every time.",
+      "story": "Gary Vee gives one keynote speech. His team records it. From that single recording, they produce YouTube videos, podcast episodes, short clips, quotes, posts, and more. One idea, dozens of pieces. He's shared this model publicly since 2018.",
+      "transition": "Most creators see this and think \"I don't have a team.\" But the principle works at any scale.",
+      "insight": "The core idea isn't about having a production team. It's about multiplication, not creation. You don't need 7 new ideas per week -- you need 1 idea and 7 formats: hot take, how-to list, personal story, myth bust, real-world example, question post, step-by-step tutorial.",
+      "lesson": "Take your best-performing post from last month. Run it through 7 formats. You now have next week's content -- built on something already proven.",
+      "refs": ["ref-garyvee"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 14,
+      "status": "final",
+      "pillar": "⚙️",
+      "pillarName": "Workflow Automation",
+      "angle": "From Experience",
+      "concept": "Drip marketing",
+      "brand": "Amazon recommendations",
+      "tags": ["email", "automation", "ecommerce"],
+      "notes": "",
+      "hook": "Analysts estimate around 35% of Amazon's revenue comes from automated recommendations. The same principle works with 3 emails.",
+      "story": "When you buy a book on Amazon, you immediately get \"customers who bought this also bought...\" emails. These aren't written by a person -- they're automated sequences triggered by your behavior. The system runs 24/7.",
+      "transition": "You don't need Amazon's infrastructure. The same principle works with 3 simple emails.",
+      "insight": "Amazon's core mechanism is behavior-triggered follow-up. When a customer takes an action, the system responds with the right message at the right time. For a small brand: a welcome on day 0, a nurture on day 3, and a soft offer on day 5. Written once, sent automatically forever.",
+      "lesson": "Write 3 emails -- a welcome, a value email, and a soft pitch. Set them to auto-send after signup. You now have a follow-up system that works while you sleep.",
+      "refs": ["ref-amazon-mckinsey", "ref-amazon-rejoiner"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 15,
+      "status": "final",
+      "pillar": "🤖",
+      "pillarName": "AI in Marketing",
+      "angle": "Mini Training",
+      "concept": "3-layer prompt",
+      "brand": "Jasper AI",
+      "tags": ["ai-tools", "prompting", "brand-voice"],
+      "notes": "",
+      "hook": "Jasper built a billion-dollar business on one insight: generic prompts produce generic output. You can apply the same fix for free.",
+      "story": "Jasper AI raised over $130M and reached a reported $1.5B valuation in 2022 by solving one problem: marketers using AI get bland, generic copy. Jasper lets brands upload voice samples, customer language, and banned words so the AI writes like them.",
+      "transition": "But the core technique behind it is something you can do in ChatGPT for free.",
+      "insight": "Jasper's \"brand voice\" runs on a well-structured prompt. Line 1: Paste a real customer review -- gives AI real language. Line 2: Tell AI what NOT to say -- ban filler. Line 3: Give AI one example of your writing -- matches your tone. Three lines. That's the difference between \"AI-sounding\" and \"sounds like you.\"",
+      "lesson": "You don't need a paid tool for brand-consistent AI copy. You need a structured prompt. Use this template for every piece of AI-assisted writing.",
+      "refs": ["ref-jasper"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 16,
+      "status": "final",
+      "pillar": "🧠",
+      "pillarName": "Consumer Psychology",
+      "angle": "My Routine / Process",
+      "concept": "Struggles vs. aspirations",
+      "brand": "Apple - Think Different",
+      "tags": ["identity", "branding", "turnaround"],
+      "notes": "",
+      "hook": "Apple's most famous ad didn't mention a single product. Here's why it helped turn the company around.",
+      "story": "In 1997, Apple was in serious financial trouble -- losing over $1 billion a year with stock at a 12-year low. Steve Jobs returned and launched \"Think Different\" -- an ad celebrating Einstein, Gandhi, Picasso. It never mentioned a computer. It just said: \"Here's to the crazy ones.\"",
+      "transition": "The ad wasn't about computers. It was about identity.",
+      "insight": "Apple understood: people don't buy products to solve problems. They buy products that reflect who they want to be. \"Think Different\" spoke to the aspiration -- \"I'm creative, I'm a rebel.\" The Mac was the bridge between frustration and aspiration. It became a symbol of Apple's turnaround and helped reposition the brand long before it became the world's most valuable company.",
+      "lesson": "Map your customer's real struggles and aspirations. Your next content should speak to one of those -- not to your product's features.",
+      "refs": ["ref-apple-posterama", "ref-apple-cultofmac"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 17,
+      "status": "final",
+      "pillar": "📣",
+      "pillarName": "Marketing Strategy",
+      "angle": "What I'd Do Differently",
+      "concept": "Hook templates",
+      "brand": "MrBeast",
+      "tags": ["hooks", "youtube", "thumbnails"],
+      "notes": "",
+      "hook": "MrBeast has said he sometimes spends as much time on the title and thumbnail as on the edit. Here's why.",
+      "story": "MrBeast -- the most-subscribed YouTuber -- has said he sometimes spends as much or more time writing the title and designing the thumbnail than editing the actual video. His team tests many variations before publishing.",
+      "transition": "This sounds obsessive. But the data backs him up completely.",
+      "insight": "YouTube's data shows that top-performing videos consistently have strong hooks that work in the first 3 seconds. MrBeast figured out the hook IS the product -- if nobody clicks, the content doesn't exist. He uses fill-in templates: \"[Number] [thing] that [unexpected outcome]\" and \"I [did extreme thing] for [time]. Here's what happened.\"",
+      "lesson": "Write 5 hooks before you write content. Pick the strongest. Build the content to deliver on that promise. The hook comes first, not last.",
+      "refs": ["ref-mrbeast"],
+      "added": "2026-03-22"
+    },
+    {
+      "ep": 18,
+      "status": "final",
+      "pillar": "⚙️",
+      "pillarName": "Workflow Automation",
+      "angle": "What I'd Do Differently",
+      "concept": "Content engine",
+      "brand": "The Futur",
+      "tags": ["workflow", "repurposing", "systems"],
+      "notes": "",
+      "hook": "The Futur publishes across multiple platforms daily with a small team. Here's the principle behind their system.",
+      "story": "The Futur -- a design education brand run by Chris Do -- produces YouTube videos, podcasts, carousels, TikToks, LinkedIn posts, and newsletters with a small team. Every piece starts from one long-form recording.",
+      "transition": "The key isn't that they work harder. It's that they decided everything in advance.",
+      "insight": "Chris Do has explained that The Futur works from one long-form recording, then systematically chops and repurposes it across channels in a weekly rhythm -- dedicating set days to ideation, production, editing, scheduling, and repurposing. Every decision is pre-made, so daily work is execution, not guessing.",
+      "lesson": "Block a fixed weekly rhythm: one day to ideate, one to produce, one to schedule, one to repurpose. Follow it for one cycle -- after two weeks, it runs itself.",
+      "refs": ["ref-futur-reddit", "ref-futur-youtube"],
+      "added": "2026-03-22"
+    }
+  ],
+  "references": {
+    "ref-nike-wiki": { "label": "Wikipedia: Just Do It", "url": "https://en.wikipedia.org/wiki/Just_Do_It", "note": "Sales $877M to $9.2B, share 18% to 43%, Dan Wieden/Gary Gilmore origin" },
+    "ref-nike-nyt": { "label": "NYT: The Birth of Just Do It (2009)", "url": "https://www.nytimes.com/2009/08/20/business/media/20adco.html", "note": "Dan Wieden confirms Gary Gilmore inspiration" },
+    "ref-southwest": { "label": "Southwest Airlines case study", "url": "https://aithor.com/essay-examples/southwest-airlines-point-to-point-business-strategy-case-study", "note": "No-frills model, point-to-point, single aircraft. Note: 'no baggage fees' is modern, not 1971" },
+    "ref-si-pbs": { "label": "PBS NewsHour: SI AI stories (2023)", "url": "https://www.pbs.org/newshour/economy/sports-illustrated-found-publishing-ai-generated-stories-photos-and-authors", "note": "Confirmed fake authors, AI headshots, product reviews" },
+    "ref-si-cnn": { "label": "CNN: SI AI articles (2023)", "url": "https://www.cnn.com/2023/11/27/media/sports-illustrated-deletes-articles-fake-author-names-ai-profile-photos", "note": "Articles deleted after Futurism report" },
+    "ref-ariely": { "label": "Dan Ariely / Predictably Irrational", "url": "https://thinkinsights.net/strategy/decoy-effect", "note": "MIT student experiment, not actual Economist pricing. 84/100 chose print+web with decoy, 32/100 without" },
+    "ref-hormozi": { "label": "Expert Business: Hormozi strategy change (2024)", "url": "https://expertbusiness.com/be-the-expert/alex-hormozi-major-influencer-changed-his-content-strategy/", "note": "30-day test: +25% comments/view, +24.6% subscribers, +26% opt-ins, 2x book sales" },
+    "ref-manychat": { "label": "Manychat blog", "url": "https://manychat.com/blog/instagram-story-hacks/", "note": "Comment-to-DM automation mechanics" },
+    "ref-creatorflow": { "label": "CreatorFlow: comment-to-DM case studies", "url": "https://creatorflow.so/blog/comment-to-dm-automation-case-studies/", "note": "Creator-reported results, no universal multiplier verified" },
+    "ref-cnet-cnn": { "label": "CNN: CNET AI backfire (2023)", "url": "https://www.cnn.com/2023/01/25/tech/cnet-ai-tool-news-stories", "note": "Financial explainers with errors, no disclosure, corrections issued" },
+    "ref-cnet-cbs": { "label": "CBS News: CNET AI decision backfires", "url": "https://www.cbsnews.com/sanfrancisco/news/cnets-decision-to-write-stories-with-ai-backfires/", "note": "Compound interest errors, trust backlash" },
+    "ref-listerine": { "label": "Delta Dental NM: History of Halitosis", "url": "https://blog.deltadentalnm.com/2022/06/medicine-for-halitosis/", "note": "Jordan Wheat Lambert coined halitosis (Latin halitus + -osis). 1920s campaign" },
+    "ref-smithsonian": { "label": "Smithsonian: Halitosis marketing", "url": "https://www.smithsonianmag.com/smart-news/marketing-campaign-invented-halitosis-180954082/", "note": "Popularized the term to create demand" },
+    "ref-liquid-death": { "label": "Bloomberg: Liquid Death $1.4B (March 2024)", "url": "https://www.bloomberg.com/news/articles/2024-03-11/liquid-death-is-valued-at-1-4-billion-in-new-financing-round", "note": "Reported valuation from financing round" },
+    "ref-mcdonalds-va": { "label": "VA Innovation: How McDonald's gets it right", "url": "https://www.vainnovation.co.uk/how-mcdonalds-get-it-right", "note": "Standardized SOPs, consistent global output" },
+    "ref-mcdonalds-agile": { "label": "Agile Management: McDonald's PMO", "url": "https://agilemanagementoffice.com/what-mcdonalds-can-teach-you-about-running-a-high-performing-pmo/", "note": "System-driven operations, fast onboarding" },
+    "ref-google-tiktok": { "label": "The Quint: Google SVP on TikTok search (2022)", "url": "https://www.thequint.com/tech-and-auto/40-percent-of-genz-uses-tiktok-instagram-for-online-searches-google", "note": "~40% of young people use TikTok/IG for LOCAL queries like lunch. US users 18-24. NOT all search" },
+    "ref-semrush": { "label": "Search Engine Land: Semrush zero-click study", "url": "https://searchengineland.com/zero-click-study-semrush-389067", "note": "25.6% desktop, 17.3% mobile. NOT 26% of all searches" },
+    "ref-coke-investopedia": { "label": "Investopedia: Coca-Cola ad expenses", "url": "https://www.investopedia.com/articles/markets/081315/look-cocacolas-advertising-expenses.asp", "note": "$4.24B in 2019. Varies by year -- use 'around $4B'" },
+    "ref-garyvee": { "label": "GaryVee Content Model (2018)", "url": "https://www.scribd.com/document/455378453/The-GaryVee-Content-Model-1554027316-pdf", "note": "One keynote to 30+ pieces. Specific output list is illustrative" },
+    "ref-amazon-mckinsey": { "label": "McKinsey: Amazon recommendation engine", "url": "https://www.mckinsey.com/industries/retail/our-insights/how-retailers-can-keep-up-with-consumers", "note": "35% is analyst estimate, not Amazon-disclosed" },
+    "ref-amazon-rejoiner": { "label": "Rejoiner: Amazon recommendations", "url": "https://www.rejoiner.com/resources/amazon-recommendations-secret-selling-online", "note": "Cites Forrester analyst. 35% widely cited but unverified from Amazon financials" },
+    "ref-jasper": { "label": "Sacra: Jasper valuation ($1.5B, 2022)", "url": "https://sacra.com/c/jasper/valuation/", "note": "$131M raised. $75M ARR in 2022. Valuation/pricing may have changed" },
+    "ref-apple-posterama": { "label": "Posterama: Apple Think Different guide", "url": "https://www.posterama.co/blogs/news/13414153-apple-think-different", "note": "TBWA/Chiat Day campaign. '90 days from bankruptcy' is Jobs' framing, not audited" },
+    "ref-apple-cultofmac": { "label": "Cult of Mac: Think Different campaign", "url": "https://www.cultofmac.com/apple-history/apple-think-different-ad-campaign", "note": "Campaign history and turnaround role" },
+    "ref-mrbeast": { "label": "Social Media Today: YouTube on MrBeast thumbnails", "url": "https://www.socialmediatoday.com/news/youtube-shares-insights-mrbeasts-team-creates-compelling-thumbnail/709817/", "note": "Team tests many variations. 'More time on title than video' is his own hyperbolic framing" },
+    "ref-futur-reddit": { "label": "Reddit: The Futur's content strategy", "url": "https://www.reddit.com/r/content_marketing/comments/kvdef4/the_futurs_content_strategyhow_generosity/", "note": "Repurposing model discussion" },
+    "ref-futur-youtube": { "label": "The Futur: content workflow video", "url": "https://www.youtube.com/watch?v=_r79H4kcXlw", "note": "Chris Do explains system. Specific weekday assignments are synthesized" }
+  },
+  "guide": {
+    "hookFormulas": [
+      { "id": "A", "name": "Brand + Surprising truth", "template": "\"[Famous Brand] made [huge money/impact] by [unexpected method]\"", "why": "The viewer already cares about the brand, and a genuine surprising fact rewards their attention immediately", "examples": ["McDonald's made billions from real estate, not burgers", "IKEA keeps prices low by letting customers do the assembly"] },
+      { "id": "B", "name": "Iconic product + Unexpected origin", "template": "\"The [product everyone knows] was created by/because of [surprising person or event]\"", "why": "Learning the real backstory of something familiar makes them genuinely smarter", "examples": ["Corn Flakes exists because of Sigmund Freud's nephew", "The Michelin Star was invented to sell car tires"] },
+      { "id": "C", "name": "Brand + Cultural impact", "template": "\"[Brand]'s marketing changed [something much bigger than business]\"", "why": "It reframes something they see every day and gives them a new lens", "examples": ["Coca-Cola's advertising shaped the modern image of Santa Claus", "De Beers created the tradition that engagement rings should be diamonds"] },
+      { "id": "D", "name": "Real problem + Honest solution", "template": "\"[Specific problem]? Here's the [method] that actually works\"", "why": "Names a real frustration and promises a genuine, specific fix", "examples": ["Run out of content ideas? Here's a framework that solves it", "Your AI copy sounds generic? Here's the 3-line prompt that fixes it"] },
+      { "id": "E", "name": "Small effort + Honest outcome", "template": "\"In [short time], you can [real result]\"", "why": "Sets clear expectations -- here's what you'll invest, here's what you'll get", "examples": ["In 20 minutes, find your customer's real pain points -- with AI", "In 2 minutes -- a framework for unlimited content from one insight"] }
+    ],
+    "flow": [
+      { "label": "Hook", "time": "0-5s", "purpose": "Specific, accurate, genuinely surprising statement about a real brand", "viewer": "Oh interesting, I didn't know that about [brand]" },
+      { "label": "Story", "time": "5-25s", "purpose": "Tell the real brand story: origin, growth, situation", "viewer": "Cool, a story about [brand]" },
+      { "label": "Transition", "time": "25-30s", "purpose": "One honest sentence connecting the story to a deeper insight", "viewer": "Wait, there's more to this?" },
+      { "label": "Insight", "time": "30-45s", "purpose": "Reveal the principle. Name the concept AFTER demonstrating it", "viewer": "Oh, I didn't know that's why it worked" },
+      { "label": "Lesson", "time": "45-55s", "purpose": "Universal principle the viewer can apply to their own work", "viewer": "I can use this" },
+      { "label": "CTA", "time": "55-60s", "purpose": "Content is complete. Make it easy to find more", "viewer": "I want more from this channel" }
+    ],
+    "transitions": [
+      { "type": "Complication", "example": "Unfortunately...", "when": "The real story includes a genuine setback" },
+      { "type": "Deeper layer", "example": "But here's what made it work...", "when": "The obvious explanation isn't the full picture" },
+      { "type": "Time progression", "example": "Then, years later...", "when": "The mechanism developed over time" },
+      { "type": "Misconception", "example": "What most people don't realize is...", "when": "There's a genuinely common misunderstanding" },
+      { "type": "Hidden structure", "example": "But the real business model is...", "when": "The value comes from somewhere unexpected" },
+      { "type": "Turning point", "example": "And this is where it changed...", "when": "There's a genuine pivotal moment" }
+    ],
+    "rules": [
+      "Show the concept in action before naming it",
+      "~150-170 words total for 60 seconds",
+      "New visual on screen every 3-5 seconds",
+      "Present tense when possible",
+      "8-12 words per sentence, never longer than 18",
+      "No filler words (basically, actually, you see)",
+      "Concept name appears in Act 2 or 3, after demonstration",
+      "Frame concepts as understanding people, never as manipulation",
+      "All claims must be factually accurate"
+    ],
+    "ethics": [
+      "Is the hook factually accurate? Would I stand behind this claim?",
+      "Does the story represent the brand/event honestly?",
+      "Is the concept framed as understanding people, or manipulating them?",
+      "Would the viewer feel respected after watching?",
+      "Does the lesson help them serve their customers better?",
+      "If my audience's customers watched this, would they feel okay about it?"
+    ]
+  }
+};
+
+const guide = contentData.guide;
+const references = contentData.references;
+
+const pColors = { "\u{1F9E0}":{bg:"#F5F3FF",t:"#5B21B6",l:"#EDE9FE"}, "\u{1F4E3}":{bg:"#EFF6FF",t:"#1E40AF",l:"#DBEAFE"}, "\u{1F916}":{bg:"#FFF7ED",t:"#9A3412",l:"#FFEDD5"}, "\u2699\uFE0F":{bg:"#F0FDF4",t:"#166534",l:"#DCFCE7"} };
+const sMeta = { hook:{label:"Hook",time:"0-5s",color:"#dc2626"}, story:{label:"Story",time:"5-25s",color:"#d97706"}, transition:{label:"Transition",time:"25-30s",color:"#7c3aed"}, insight:{label:"Insight",time:"30-45s",color:"#2563eb"}, lesson:{label:"Lesson",time:"45-55s",color:"#059669"} };
+const sKeys = ["hook","story","transition","insight","lesson"];
+const flowColors = ["#dc2626","#d97706","#7c3aed","#2563eb","#059669","#6b7280"];
+const statusOrder = ["idea","research","draft","review","final","published"];
+const statusColors = { idea:"#a855f7", research:"#f59e0b", draft:"#3b82f6", review:"#f97316", final:"#10b981", published:"#6b7280" };
+
+function EditField({ value, onChange, label, time, color, onRegen, loading, history, onUndo, onRedo }) {
+  const [showPrompt, setShowPrompt] = useState(false);
+  const [prompt, setPrompt] = useState("");
+  const canUndo = history && history.idx > 0;
+  const canRedo = history && history.idx < history.stack.length - 1;
+  return (
+    <div style={{ marginBottom: 20, paddingLeft: 16, borderLeft: "2px solid " + color }}>
+      <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:6, flexWrap:"wrap", gap:4 }}>
+        <div style={{ display:"flex", gap:10, alignItems:"baseline" }}>
+          <span style={{ fontSize:11, fontFamily:"sans-serif", fontWeight:600, color:color, textTransform:"uppercase", letterSpacing:"0.05em" }}>{label}</span>
+          <span style={{ fontSize:11, fontFamily:"sans-serif", color:"#ccc" }}>{time}</span>
+        </div>
+        <div style={{ display:"flex", gap:4, alignItems:"center" }}>
+          <button onClick={onUndo} disabled={!canUndo} title="Undo" style={{ fontSize:13, fontFamily:"sans-serif", padding:"2px 8px", border:"1px solid #eee", borderRadius:3, background:"#fff", color:canUndo?"#666":"#ddd", cursor:canUndo?"pointer":"default" }}>{"\u2190"}</button>
+          <button onClick={onRedo} disabled={!canRedo} title="Redo" style={{ fontSize:13, fontFamily:"sans-serif", padding:"2px 8px", border:"1px solid #eee", borderRadius:3, background:"#fff", color:canRedo?"#666":"#ddd", cursor:canRedo?"pointer":"default" }}>{"\u2192"}</button>
+          <button onClick={() => setShowPrompt(p => !p)} style={{ fontSize:11, fontFamily:"sans-serif", padding:"3px 10px", border:"1px solid #ddd", borderRadius:4, background:showPrompt?"#f5f5f5":"#fff", color:"#666", cursor:"pointer" }}>
+            {loading ? "Rewriting..." : "AI rewrite"}
+          </button>
+        </div>
+      </div>
+      {showPrompt && (
+        <div style={{ marginBottom:8, display:"flex", gap:6 }}>
+          <input value={prompt} onChange={e => setPrompt(e.target.value)} placeholder="Optional: tell AI what to change" style={{ flex:1, fontSize:12, fontFamily:"sans-serif", padding:"6px 10px", border:"1px solid #ddd", borderRadius:4, background:"#fafafa" }} />
+          <button onClick={() => { onRegen(prompt); setPrompt(""); setShowPrompt(false); }} disabled={loading} style={{ fontSize:11, fontFamily:"sans-serif", padding:"6px 12px", border:"1px solid #2563eb", borderRadius:4, background:"#2563eb", color:"#fff", cursor:loading?"wait":"pointer" }}>Go</button>
+        </div>
+      )}
+      <textarea value={value} onChange={e => onChange(e.target.value)} style={{ width:"100%", border:"1px solid #eee", borderRadius:4, padding:"10px 12px", fontSize:14, fontFamily:"Georgia,serif", lineHeight:1.7, color:"#333", resize:"vertical", minHeight:60, background:"#fafafa", boxSizing:"border-box" }} />
+    </div>
+  );
+}
+
+function StatusBadge({ status }) {
+  return (
+    <span style={{ fontSize:10, fontFamily:"sans-serif", fontWeight:600, padding:"2px 7px", borderRadius:3, background:statusColors[status]+"20", color:statusColors[status], textTransform:"uppercase", letterSpacing:"0.04em" }}>{status}</span>
+  );
+}
+
+function TagList({ tags }) {
+  if (!tags || tags.length === 0) return null;
+  return (
+    <div style={{ display:"flex", gap:4, flexWrap:"wrap", marginTop:4 }}>
+      {tags.map(t => (
+        <span key={t} style={{ fontSize:10, fontFamily:"sans-serif", padding:"1px 6px", borderRadius:8, background:"#f3f4f6", color:"#6b7280" }}>{t}</span>
+      ))}
+    </div>
+  );
+}
+
+function App() {
+  const [eps, setEps] = useState(() => {
+    try { const s = localStorage.getItem("lbl_episodes"); return s ? JSON.parse(s) : contentData.episodes; } catch(e) { return contentData.episodes; }
+  });
+  const [sparks, setSparks] = useState(() => {
+    try { const s = localStorage.getItem("lbl_sparks"); return s ? JSON.parse(s) : contentData.sparks; } catch(e) { return contentData.sparks; }
+  });
+
+  useEffect(() => { localStorage.setItem("lbl_episodes", JSON.stringify(eps)); }, [eps]);
+  useEffect(() => { localStorage.setItem("lbl_sparks", JSON.stringify(sparks)); }, [sparks]);
+  const [view, setView] = useState("calendar");
+  const [selIdx, setSelIdx] = useState(null);
+  const [filter, setFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [loading, setLoading] = useState(null);
+  const [hist, setHist] = useState({});
+  const [newSpark, setNewSpark] = useState("");
+  const [newSparkTags, setNewSparkTags] = useState("");
+
+  const getHist = (idx, field) => hist[idx + "-" + field] || { stack: [eps[idx][field] || ""], idx: 0 };
+
+  const updateField = (idx, field, val) => {
+    const key = idx + "-" + field;
+    const h = getHist(idx, field);
+    const newStack = [...h.stack.slice(0, h.idx + 1), val];
+    setHist(prev => ({ ...prev, [key]: { stack: newStack, idx: newStack.length - 1 } }));
+    const next = [...eps]; next[idx] = { ...next[idx], [field]: val }; setEps(next);
+  };
+
+  const undo = (idx, field) => {
+    const key = idx + "-" + field;
+    const h = getHist(idx, field);
+    if (h.idx <= 0) return;
+    const newIdx = h.idx - 1;
+    setHist(prev => ({ ...prev, [key]: { ...h, idx: newIdx } }));
+    const next = [...eps]; next[idx] = { ...next[idx], [field]: h.stack[newIdx] }; setEps(next);
+  };
+
+  const redo = (idx, field) => {
+    const key = idx + "-" + field;
+    const h = getHist(idx, field);
+    if (h.idx >= h.stack.length - 1) return;
+    const newIdx = h.idx + 1;
+    setHist(prev => ({ ...prev, [key]: { ...h, idx: newIdx } }));
+    const next = [...eps]; next[idx] = { ...next[idx], [field]: h.stack[newIdx] }; setEps(next);
+  };
+
+  const GEMINI_API_KEY = localStorage.getItem("gemini_api_key") || "";
+
+  const [apiKey, setApiKey] = useState(GEMINI_API_KEY);
+  const [showKeyInput, setShowKeyInput] = useState(false);
+
+  const saveApiKey = (key) => {
+    setApiKey(key);
+    localStorage.setItem("gemini_api_key", key);
+  };
+
+  const regen = async (idx, field, userPrompt) => {
+    if (!apiKey) { setShowKeyInput(true); return; }
+    const ep = eps[idx];
+    setLoading(idx + "-" + field);
+    try {
+      const sys = "You rewrite one section of a 60-second marketing video script for \"Layer by Layer.\" Brand-story format: Hook > Story > Transition > Insight > Lesson. Concept demonstrated through a real brand BEFORE being named. All claims factually accurate. Frame as understanding people, never manipulation. Short sentences, 8-12 words avg, max 18. Present tense.";
+      const extra = userPrompt ? "\n\nUser instruction: " + userPrompt : "";
+      const msg = sys + "\n\nEpisode " + ep.ep + ": \"" + ep.concept + "\" using " + ep.brand + ".\nCurrent " + field + ": \"" + ep[field] + "\"\nFull context -- hook: \"" + ep.hook + "\" | story: \"" + ep.story + "\" | transition: \"" + ep.transition + "\" | insight: \"" + ep.insight + "\" | lesson: \"" + ep.lesson + "\"" + extra + "\n\nRewrite ONLY the " + field + ". Return ONLY the rewritten text.";
+      const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent?key=" + apiKey, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: msg }] }] })
+      });
+      const data = await res.json();
+      const text = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+      if (text) updateField(idx, field, text.trim());
+    } catch (e) { console.error(e); }
+    setLoading(null);
+  };
+
+  const addSpark = () => {
+    if (!newSpark.trim()) return;
+    const tags = newSparkTags.trim() ? newSparkTags.split(",").map(t => t.trim()).filter(Boolean) : [];
+    setSparks(prev => [...prev, { spark: newSpark.trim(), tags: tags, added: new Date().toISOString().slice(0, 10) }]);
+    setNewSpark("");
+    setNewSparkTags("");
+  };
+
+  const promoteSpark = (sparkIdx) => {
+    const s = sparks[sparkIdx];
+    const nextEp = eps.length > 0 ? Math.max(...eps.map(e => e.ep)) + 1 : 1;
+    const newEp = {
+      ep: nextEp, status: "idea", pillar: null, pillarName: null, angle: null,
+      concept: null, brand: null, tags: s.tags || [], notes: s.spark,
+      hook: "", story: "", transition: "", insight: "", lesson: "", refs: [],
+      added: s.added
+    };
+    setEps(prev => [...prev, newEp]);
+    setSparks(prev => prev.filter((_, i) => i !== sparkIdx));
+  };
+
+  const removeSpark = (sparkIdx) => {
+    setSparks(prev => prev.filter((_, i) => i !== sparkIdx));
+  };
+
+  const addBlankEpisode = () => {
+    const nextEp = eps.length > 0 ? Math.max(...eps.map(e => e.ep)) + 1 : 1;
+    const newEp = {
+      ep: nextEp, status: "idea", pillar: null, pillarName: null, angle: null,
+      concept: null, brand: null, tags: [], notes: "",
+      hook: "", story: "", transition: "", insight: "", lesson: "", refs: [],
+      added: new Date().toISOString().slice(0, 10)
+    };
+    setEps(prev => [...prev, newEp]);
+    setSelIdx(eps.length);
+    setView("calendar");
+  };
+
+  const filtered = eps.filter(e => {
+    if (filter !== "all" && e.pillar !== filter) return false;
+    if (statusFilter !== "all" && e.status !== statusFilter) return false;
+    return true;
+  });
+  const selEp = selIdx !== null ? eps[selIdx] : null;
+  const tabs = [{ id:"sparks", l:"Sparks" },{ id:"calendar", l:"Calendar" },{ id:"guide", l:"Script guide" },{ id:"hooks", l:"Hook formulas" },{ id:"ethics", l:"Ethics" },{ id:"refs", l:"References" }];
+
+  const statusCounts = {};
+  statusOrder.forEach(s => { statusCounts[s] = eps.filter(e => e.status === s).length; });
+
+  return (
+    <div style={{ fontFamily:'"Georgia","Times New Roman",serif', color:"#1a1a1a", maxWidth:680, margin:"0 auto", padding:"40px 24px" }}>
+      {/* Header */}
+      <div style={{ marginBottom:32, borderBottom:"1px solid #e5e5e5", paddingBottom:20 }}>
+        <h1 style={{ fontSize:26, fontWeight:400, letterSpacing:"-0.02em", margin:0 }}>Layer by Layer</h1>
+        <p style={{ fontSize:13, color:"#888", margin:"6px 0 0", fontFamily:"sans-serif" }}>Content Calendar + Script Guide | Fact-checked | Editable + AI Rewrite + Undo/Redo</p>
+        <div style={{ display:"flex", gap:12, marginTop:12, flexWrap:"wrap" }}>
+          {statusOrder.map(s => statusCounts[s] > 0 ? (
+            <span key={s} style={{ fontSize:11, fontFamily:"sans-serif", color:statusColors[s] }}>
+              {statusCounts[s]} {s}
+            </span>
+          ) : null)}
+          <span style={{ fontSize:11, fontFamily:"sans-serif", color:"#ccc" }}>|</span>
+          <span style={{ fontSize:11, fontFamily:"sans-serif", color:"#a855f7" }}>{sparks.length} sparks</span>
+        </div>
+        {/* API Key */}
+        <div style={{ marginTop:12, display:"flex", gap:8, alignItems:"center" }}>
+          {apiKey ? (
+            <div style={{ display:"flex", gap:8, alignItems:"center" }}>
+              <span style={{ fontSize:11, fontFamily:"sans-serif", color:"#10b981" }}>{"\u2713"} Gemini API key saved</span>
+              <button onClick={() => setShowKeyInput(true)} style={{ fontSize:10, fontFamily:"sans-serif", padding:"2px 8px", border:"1px solid #eee", borderRadius:3, background:"#fff", color:"#999", cursor:"pointer" }}>Change</button>
+              <button onClick={() => { saveApiKey(""); setShowKeyInput(false); }} style={{ fontSize:10, fontFamily:"sans-serif", padding:"2px 8px", border:"1px solid #eee", borderRadius:3, background:"#fff", color:"#ccc", cursor:"pointer" }}>Clear</button>
+            </div>
+          ) : (
+            <button onClick={() => setShowKeyInput(true)} style={{ fontSize:11, fontFamily:"sans-serif", padding:"4px 12px", border:"1px solid #ddd", borderRadius:4, background:"#fff", color:"#999", cursor:"pointer" }}>Set Gemini API key for AI rewrite</button>
+          )}
+        </div>
+        {showKeyInput && (
+          <div style={{ marginTop:8, display:"flex", gap:6, alignItems:"center" }}>
+            <input id="apiKeyInput" type="password" defaultValue={apiKey} placeholder="Paste your Gemini API key" style={{ flex:1, fontSize:12, fontFamily:"sans-serif", padding:"6px 10px", border:"1px solid #ddd", borderRadius:4, background:"#fafafa" }} />
+            <button onClick={() => { const v = document.getElementById("apiKeyInput").value.trim(); if (v) { saveApiKey(v); setShowKeyInput(false); } }} style={{ fontSize:11, fontFamily:"sans-serif", padding:"6px 12px", border:"1px solid #10b981", borderRadius:4, background:"#10b981", color:"#fff", cursor:"pointer" }}>Save</button>
+            <button onClick={() => setShowKeyInput(false)} style={{ fontSize:11, fontFamily:"sans-serif", padding:"6px 10px", border:"1px solid #eee", borderRadius:4, background:"#fff", color:"#999", cursor:"pointer" }}>Cancel</button>
+          </div>
+        )}
+      </div>
+      {/* Tabs */}
+      <div style={{ display:"flex", gap:0, marginBottom:28, borderBottom:"1px solid #e5e5e5", overflowX:"auto" }}>
+        {tabs.map(t => (
+          <button key={t.id} onClick={() => { setView(t.id); setSelIdx(null); }} style={{ padding:"8px 16px", fontSize:12, fontFamily:"sans-serif", fontWeight:view===t.id?600:400, border:"none", background:"none", cursor:"pointer", color:view===t.id?"#1a1a1a":"#999", borderBottom:view===t.id?"2px solid #1a1a1a":"2px solid transparent", marginBottom:-1, whiteSpace:"nowrap" }}>{t.l}</button>
+        ))}
+      </div>
+
+      {/* SPARKS */}
+      {view==="sparks" && (<div>
+        <h2 style={{ fontSize:20, fontWeight:400, marginBottom:6 }}>Sparks</h2>
+        <p style={{ fontSize:13, color:"#888", fontFamily:"sans-serif", marginBottom:20 }}>Raw ideas. No pressure. Just capture the thought.</p>
+        <div style={{ marginBottom:24, padding:"16px 18px", background:"#fafafa", borderRadius:6, border:"1px solid #eee" }}>
+          <input value={newSpark} onChange={e => setNewSpark(e.target.value)} placeholder="What's the idea? (e.g. 'Costco hot dog pricing as loss leader')" onKeyDown={e => e.key === "Enter" && addSpark()} style={{ width:"100%", fontSize:14, fontFamily:"Georgia,serif", padding:"8px 0", border:"none", background:"transparent", outline:"none", boxSizing:"border-box" }} />
+          <div style={{ display:"flex", gap:8, marginTop:8, alignItems:"center" }}>
+            <input value={newSparkTags} onChange={e => setNewSparkTags(e.target.value)} placeholder="Tags (comma-separated, optional)" onKeyDown={e => e.key === "Enter" && addSpark()} style={{ flex:1, fontSize:12, fontFamily:"sans-serif", padding:"6px 10px", border:"1px solid #eee", borderRadius:4, background:"#fff" }} />
+            <button onClick={addSpark} style={{ fontSize:12, fontFamily:"sans-serif", padding:"6px 14px", border:"1px solid #a855f7", borderRadius:4, background:"#a855f7", color:"#fff", cursor:"pointer", whiteSpace:"nowrap" }}>Add spark</button>
+          </div>
+        </div>
+        {sparks.length === 0 && <p style={{ fontSize:13, color:"#ccc", fontFamily:"sans-serif" }}>No sparks yet. Add your first idea above.</p>}
+        {sparks.map((s, i) => (
+          <div key={i} style={{ padding:"12px 0", borderBottom:"1px solid #f0f0f0", display:"flex", gap:12, alignItems:"flex-start" }}>
+            <div style={{ flex:1 }}>
+              <div style={{ fontSize:14, lineHeight:1.5 }}>{s.spark}</div>
+              <div style={{ display:"flex", gap:8, alignItems:"center", marginTop:4 }}>
+                <span style={{ fontSize:10, fontFamily:"sans-serif", color:"#ccc" }}>{s.added}</span>
+                <TagList tags={s.tags} />
+              </div>
+            </div>
+            <div style={{ display:"flex", gap:4, flexShrink:0 }}>
+              <button onClick={() => promoteSpark(i)} title="Promote to episode" style={{ fontSize:11, fontFamily:"sans-serif", padding:"4px 10px", border:"1px solid #10b981", borderRadius:4, background:"#fff", color:"#10b981", cursor:"pointer" }}>Promote</button>
+              <button onClick={() => removeSpark(i)} title="Remove" style={{ fontSize:11, fontFamily:"sans-serif", padding:"4px 8px", border:"1px solid #eee", borderRadius:4, background:"#fff", color:"#ccc", cursor:"pointer" }}>{"\u00d7"}</button>
+            </div>
+          </div>
+        ))}
+      </div>)}
+
+      {/* CALENDAR LIST */}
+      {view==="calendar" && selIdx===null && (<div>
+        <div style={{ display:"flex", gap:6, marginBottom:12, flexWrap:"wrap" }}>
+          {[{k:"all",l:"All"},{k:"\u{1F9E0}",l:"\u{1F9E0} Psych"},{k:"\u{1F4E3}",l:"\u{1F4E3} Strategy"},{k:"\u{1F916}",l:"\u{1F916} AI"},{k:"\u2699\uFE0F",l:"\u2699\uFE0F Auto"}].map(f => (
+            <button key={f.k} onClick={() => setFilter(f.k)} style={{ padding:"5px 12px", fontSize:12, fontFamily:"sans-serif", border:filter===f.k?"1px solid #1a1a1a":"1px solid #ddd", borderRadius:16, background:filter===f.k?"#1a1a1a":"#fff", color:filter===f.k?"#fff":"#666", cursor:"pointer" }}>{f.l}</button>
+          ))}
+        </div>
+        <div style={{ display:"flex", gap:6, marginBottom:20, flexWrap:"wrap" }}>
+          <button onClick={() => setStatusFilter("all")} style={{ padding:"4px 10px", fontSize:11, fontFamily:"sans-serif", border:statusFilter==="all"?"1px solid #1a1a1a":"1px solid #eee", borderRadius:12, background:statusFilter==="all"?"#1a1a1a":"#fff", color:statusFilter==="all"?"#fff":"#999", cursor:"pointer" }}>All stages</button>
+          {statusOrder.map(s => statusCounts[s] > 0 ? (
+            <button key={s} onClick={() => setStatusFilter(s)} style={{ padding:"4px 10px", fontSize:11, fontFamily:"sans-serif", border:statusFilter===s?"1px solid "+statusColors[s]:"1px solid #eee", borderRadius:12, background:statusFilter===s?statusColors[s]+"18":"#fff", color:statusFilter===s?statusColors[s]:"#999", cursor:"pointer" }}>{s} ({statusCounts[s]})</button>
+          ) : null)}
+        </div>
+        <button onClick={addBlankEpisode} style={{ marginBottom:20, padding:"8px 16px", fontSize:12, fontFamily:"sans-serif", border:"1px dashed #ccc", borderRadius:6, background:"#fff", color:"#999", cursor:"pointer", width:"100%" }}>+ New episode</button>
+        {filtered.map(ep => { const ri = eps.findIndex(e=>e.ep===ep.ep); const c = ep.pillar ? pColors[ep.pillar] : {bg:"#f9fafb",t:"#6b7280",l:"#f3f4f6"}; return (
+          <div key={ep.ep} onClick={() => setSelIdx(ri)} style={{ display:"grid", gridTemplateColumns:"36px 1fr", gap:14, padding:"14px 0", borderBottom:"1px solid #f0f0f0", cursor:"pointer" }} onMouseEnter={e=>e.currentTarget.style.background="#fafafa"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+            <span style={{ fontSize:11, fontFamily:"sans-serif", color:"#bbb", fontWeight:600, paddingTop:2 }}>{String(ep.ep).padStart(2,"0")}</span>
+            <div>
+              <div style={{ display:"flex", gap:6, alignItems:"center", marginBottom:5, flexWrap:"wrap" }}>
+                <StatusBadge status={ep.status} />
+                {ep.concept && <span style={{ fontSize:10, fontFamily:"sans-serif", fontWeight:600, padding:"2px 7px", borderRadius:3, background:c.l, color:c.t }}>{ep.concept.toUpperCase()}</span>}
+                {ep.angle && <span style={{ fontSize:11, color:"#aaa", fontFamily:"sans-serif" }}>{ep.angle}</span>}
+              </div>
+              <div style={{ fontSize:14, lineHeight:1.4 }}>{ep.hook || ep.notes || <span style={{ color:"#ccc", fontStyle:"italic" }}>No content yet</span>}</div>
+              <div style={{ display:"flex", gap:8, alignItems:"center", marginTop:3 }}>
+                {ep.brand && <span style={{ fontSize:11, color:"#aaa", fontFamily:"sans-serif" }}>{ep.brand}</span>}
+                <TagList tags={ep.tags} />
+              </div>
+            </div>
+          </div>
+        );})}
+      </div>)}
+
+      {/* EPISODE DETAIL */}
+      {view==="calendar" && selEp && (<div>
+        <button onClick={() => setSelIdx(null)} style={{ border:"none", background:"none", cursor:"pointer", fontSize:12, fontFamily:"sans-serif", color:"#999", padding:0, marginBottom:20 }}>{"\u2190"} Back</button>
+        <div style={{ marginBottom:24 }}>
+          <div style={{ display:"flex", gap:6, alignItems:"center", marginBottom:8, flexWrap:"wrap" }}>
+            <span style={{ fontSize:12, fontFamily:"sans-serif", color:"#aaa" }}>EP {String(selEp.ep).padStart(2,"0")}</span>
+            <StatusBadge status={selEp.status} />
+            {selEp.pillar && <span style={{ fontSize:10, fontFamily:"sans-serif", fontWeight:600, padding:"2px 7px", borderRadius:3, background:pColors[selEp.pillar].l, color:pColors[selEp.pillar].t }}>{selEp.pillarName}</span>}
+            {selEp.angle && <span style={{ fontSize:11, color:"#aaa", fontFamily:"sans-serif" }}>{selEp.angle}</span>}
+          </div>
+          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, marginBottom:12 }}>
+            <div>
+              <label style={{ fontSize:10, fontFamily:"sans-serif", color:"#aaa", textTransform:"uppercase", letterSpacing:"0.04em" }}>Brand</label>
+              <input value={selEp.brand || ""} onChange={e => updateField(selIdx, "brand", e.target.value)} placeholder="e.g. Nike - Just Do It" style={{ width:"100%", fontSize:13, fontFamily:"sans-serif", padding:"6px 8px", border:"1px solid #eee", borderRadius:4, background:"#fafafa", boxSizing:"border-box" }} />
+            </div>
+            <div>
+              <label style={{ fontSize:10, fontFamily:"sans-serif", color:"#aaa", textTransform:"uppercase", letterSpacing:"0.04em" }}>Concept</label>
+              <input value={selEp.concept || ""} onChange={e => updateField(selIdx, "concept", e.target.value)} placeholder="e.g. Customer insight" style={{ width:"100%", fontSize:13, fontFamily:"sans-serif", padding:"6px 8px", border:"1px solid #eee", borderRadius:4, background:"#fafafa", boxSizing:"border-box" }} />
+            </div>
+          </div>
+          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:8, marginBottom:12 }}>
+            <div>
+              <label style={{ fontSize:10, fontFamily:"sans-serif", color:"#aaa", textTransform:"uppercase", letterSpacing:"0.04em" }}>Pillar</label>
+              <select value={selEp.pillar || ""} onChange={e => { const p = e.target.value; const names = {"\u{1F9E0}":"Consumer Psychology","\u{1F4E3}":"Marketing Strategy","\u{1F916}":"AI in Marketing","\u2699\uFE0F":"Workflow Automation"}; const next = [...eps]; next[selIdx] = { ...next[selIdx], pillar: p || null, pillarName: names[p] || null }; setEps(next); }} style={{ width:"100%", fontSize:12, fontFamily:"sans-serif", padding:"6px 8px", border:"1px solid #eee", borderRadius:4, background:"#fafafa" }}>
+                <option value="">-- pick --</option>
+                <option value={"\u{1F9E0}"}>{"\u{1F9E0}"} Consumer Psychology</option>
+                <option value={"\u{1F4E3}"}>{"\u{1F4E3}"} Marketing Strategy</option>
+                <option value={"\u{1F916}"}>{"\u{1F916}"} AI in Marketing</option>
+                <option value={"\u2699\uFE0F"}>{"\u2699\uFE0F"} Workflow Automation</option>
+              </select>
+            </div>
+            <div>
+              <label style={{ fontSize:10, fontFamily:"sans-serif", color:"#aaa", textTransform:"uppercase", letterSpacing:"0.04em" }}>Angle</label>
+              <input value={selEp.angle || ""} onChange={e => updateField(selIdx, "angle", e.target.value)} placeholder="e.g. Myth Busting" style={{ width:"100%", fontSize:13, fontFamily:"sans-serif", padding:"6px 8px", border:"1px solid #eee", borderRadius:4, background:"#fafafa", boxSizing:"border-box" }} />
+            </div>
+            <div>
+              <label style={{ fontSize:10, fontFamily:"sans-serif", color:"#aaa", textTransform:"uppercase", letterSpacing:"0.04em" }}>Status</label>
+              <select value={selEp.status} onChange={e => updateField(selIdx, "status", e.target.value)} style={{ width:"100%", fontSize:12, fontFamily:"sans-serif", padding:"6px 8px", border:"1px solid #eee", borderRadius:4, background:"#fafafa" }}>
+                {statusOrder.map(s => <option key={s} value={s}>{s}</option>)}
+              </select>
+            </div>
+          </div>
+          <div style={{ marginBottom:12 }}>
+            <label style={{ fontSize:10, fontFamily:"sans-serif", color:"#aaa", textTransform:"uppercase", letterSpacing:"0.04em" }}>Tags</label>
+            <input value={(selEp.tags || []).join(", ")} onChange={e => updateField(selIdx, "tags", e.target.value.split(",").map(t => t.trim()).filter(Boolean))} placeholder="comma-separated tags" style={{ width:"100%", fontSize:12, fontFamily:"sans-serif", padding:"6px 8px", border:"1px solid #eee", borderRadius:4, background:"#fafafa", boxSizing:"border-box" }} />
+          </div>
+          <div style={{ marginBottom:20 }}>
+            <label style={{ fontSize:10, fontFamily:"sans-serif", color:"#aaa", textTransform:"uppercase", letterSpacing:"0.04em" }}>Notes</label>
+            <textarea value={selEp.notes || ""} onChange={e => updateField(selIdx, "notes", e.target.value)} placeholder="Research links, rough thoughts, angle ideas..." style={{ width:"100%", fontSize:13, fontFamily:"sans-serif", padding:"8px 10px", border:"1px solid #eee", borderRadius:4, background:"#fffbeb", resize:"vertical", minHeight:50, boxSizing:"border-box", lineHeight:1.6 }} />
+          </div>
+        </div>
+        {sKeys.map(s => { const m=sMeta[s]; return (
+          <EditField key={s} value={selEp[s] || ""} onChange={v => updateField(selIdx, s, v)}
+            label={m.label} time={m.time} color={m.color}
+            onRegen={(p) => regen(selIdx, s, p)} loading={loading===selIdx+"-"+s}
+            history={getHist(selIdx, s)} onUndo={() => undo(selIdx, s)} onRedo={() => redo(selIdx, s)} />
+        );})}
+        <div style={{ marginTop:12, marginBottom:20 }}>
+          <button onClick={() => {
+            const parts = sKeys.map(s => selEp[s]).filter(Boolean);
+            if (parts.length === 0) return;
+            navigator.clipboard.writeText(parts.join("\n\n")).then(() => {
+              const btn = document.getElementById("copyScriptBtn");
+              if (btn) { btn.textContent = "Copied!"; setTimeout(() => { btn.textContent = "Copy full script"; }, 1500); }
+            });
+          }} id="copyScriptBtn" style={{ padding:"8px 16px", fontSize:12, fontFamily:"sans-serif", border:"1px solid #ddd", borderRadius:4, background:"#fff", color:"#666", cursor:"pointer", width:"100%" }}>Copy full script</button>
+        </div>
+        <div style={{ marginTop:16, padding:"14px 16px", background:"#f9f9f9", borderRadius:6 }}>
+          <div style={{ fontSize:11, fontFamily:"sans-serif", fontWeight:600, color:"#999", marginBottom:8, textTransform:"uppercase", letterSpacing:"0.05em" }}>Sources</div>
+          {(selEp.refs || []).length === 0 && <div style={{ fontSize:12, fontFamily:"sans-serif", color:"#ccc" }}>No references yet.</div>}
+          {(selEp.refs || []).map(rid => { const r=references[rid]; return r ? (
+            <div key={rid} style={{ fontSize:12, fontFamily:"sans-serif", marginBottom:6, lineHeight:1.5 }}>
+              <a href={r.url} target="_blank" rel="noopener noreferrer" style={{ color:"#2563eb", textDecoration:"none" }}>{r.label}</a>
+              {r.note && <span style={{ color:"#999" }}> -- {r.note}</span>}
+            </div>
+          ) : null; })}
+        </div>
+      </div>)}
+
+      {/* SCRIPT GUIDE */}
+      {view==="guide" && (<div>
+        <h2 style={{ fontSize:20, fontWeight:400, marginBottom:8 }}>Every episode follows this flow</h2>
+        <p style={{ fontSize:13, color:"#888", fontFamily:"sans-serif", marginBottom:28 }}>Pick a real brand. Tell their story. Reveal the concept after demonstrating it. No exceptions.</p>
+        {guide.flow.map((step,i) => (
+          <div key={i} style={{ display:"grid", gridTemplateColumns:"80px 1fr", gap:16, padding:"14px 0", borderBottom:"1px solid #f0f0f0" }}>
+            <div><div style={{ fontSize:12, fontFamily:"sans-serif", fontWeight:600, color:flowColors[i] }}>{step.label}</div><div style={{ fontSize:11, fontFamily:"sans-serif", color:"#ccc" }}>{step.time}</div></div>
+            <div><div style={{ fontSize:14, lineHeight:1.5, marginBottom:4 }}>{step.purpose}</div><div style={{ fontSize:12, color:"#aaa", fontFamily:"sans-serif", fontStyle:"italic" }}>Viewer: {step.viewer}</div></div>
+          </div>
+        ))}
+        <h3 style={{ fontSize:16, fontWeight:400, marginTop:32, marginBottom:14, paddingTop:16, borderTop:"1px solid #e5e5e5" }}>Transition sentences</h3>
+        <p style={{ fontSize:13, color:"#888", fontFamily:"sans-serif", marginBottom:16 }}>One per script at the 25-30s mark. Honestly signals "here's the deeper layer."</p>
+        {guide.transitions.map((t,i) => (
+          <div key={i} style={{ display:"grid", gridTemplateColumns:"110px 1fr", gap:16, padding:"10px 0", borderBottom:"1px solid #f5f5f5" }}>
+            <div style={{ fontSize:12, fontFamily:"sans-serif", fontWeight:600, color:"#7c3aed" }}>{t.type}</div>
+            <div><div style={{ fontSize:14, fontStyle:"italic", marginBottom:2 }}>"{t.example}"</div><div style={{ fontSize:12, color:"#aaa", fontFamily:"sans-serif" }}>{t.when}</div></div>
+          </div>
+        ))}
+        <h3 style={{ fontSize:16, fontWeight:400, marginTop:32, marginBottom:14, paddingTop:16, borderTop:"1px solid #e5e5e5" }}>Sentence ratio</h3>
+        <div style={{ display:"flex", gap:0, marginBottom:8, borderRadius:4, overflow:"hidden", height:8 }}>
+          <div style={{ width:"40%", background:"#d97706" }} /><div style={{ width:"15%", background:"#7c3aed" }} /><div style={{ width:"30%", background:"#2563eb" }} /><div style={{ width:"15%", background:"#059669" }} />
+        </div>
+        <div style={{ display:"flex", gap:14, fontSize:11, fontFamily:"sans-serif", color:"#888", flexWrap:"wrap" }}>
+          {[["#d97706","Story 40%"],["#7c3aed","Transition 15%"],["#2563eb","Knowledge 30%"],["#059669","Bridge 15%"]].map(([c,l]) => (
+            <span key={l}><span style={{ display:"inline-block", width:8, height:8, background:c, borderRadius:1, marginRight:4 }}/>{l}</span>
+          ))}
+        </div>
+        <h3 style={{ fontSize:16, fontWeight:400, marginTop:32, marginBottom:14, paddingTop:16, borderTop:"1px solid #e5e5e5" }}>Script rules</h3>
+        <div style={{ fontSize:13, fontFamily:"sans-serif", color:"#555", lineHeight:2 }}>
+          {guide.rules.map((r,i) => <div key={i} style={{ display:"flex", gap:8 }}><span style={{ color:"#ccc", flexShrink:0 }}>--</span><span>{r}</span></div>)}
+        </div>
+      </div>)}
+
+      {/* HOOK FORMULAS */}
+      {view==="hooks" && (<div>
+        <h2 style={{ fontSize:20, fontWeight:400, marginBottom:8 }}>5 hook formulas</h2>
+        <p style={{ fontSize:13, color:"#888", fontFamily:"sans-serif", marginBottom:28 }}>Declarative statements. No questions. Named entities in first 3 words. Genuine surprise, not manufactured curiosity.</p>
+        {guide.hookFormulas.map((f,i) => (
+          <div key={i} style={{ marginBottom:28, paddingBottom:20, borderBottom:i<4?"1px solid #f0f0f0":"none" }}>
+            <div style={{ display:"flex", gap:8, alignItems:"baseline", marginBottom:8 }}><span style={{ fontSize:18, fontFamily:"sans-serif", fontWeight:300, color:"#ccc" }}>{f.id}</span><span style={{ fontSize:15, fontWeight:400 }}>{f.name}</span></div>
+            <div style={{ fontSize:14, fontStyle:"italic", color:"#555", marginBottom:10, padding:"10px 16px", background:"#fafafa", borderRadius:4, borderLeft:"2px solid #ddd" }}>{f.template}</div>
+            <div style={{ fontSize:12, color:"#999", fontFamily:"sans-serif", marginBottom:10 }}>Why it works: {f.why}</div>
+            {f.examples.map((ex,j) => <div key={j} style={{ fontSize:13, fontFamily:"sans-serif", color:"#666" }}>{"\u2192"} {ex}</div>)}
+          </div>
+        ))}
+        <div style={{ marginTop:16, paddingTop:20, borderTop:"1px solid #e5e5e5" }}>
+          <h3 style={{ fontSize:16, fontWeight:400, marginBottom:14, color:"#b91c1c" }}>Hooks should never</h3>
+          <div style={{ fontSize:13, fontFamily:"sans-serif", color:"#555", lineHeight:2 }}>
+            <div>-- Exaggerate or misrepresent. If it's well-documented, state it plainly.</div>
+            <div>-- Manufacture false curiosity. The hook must represent what the video delivers.</div>
+            <div>-- Frame the viewer as a problem. Only use "you're doing X wrong" if the video genuinely helps.</div>
+          </div>
+        </div>
+      </div>)}
+
+      {/* ETHICS */}
+      {view==="ethics" && (<div>
+        <h2 style={{ fontSize:20, fontWeight:400, marginBottom:8 }}>Content ethics checklist</h2>
+        <p style={{ fontSize:13, color:"#888", fontFamily:"sans-serif", marginBottom:28 }}>Run through these before finalizing any script. If any answer is no, rewrite that section.</p>
+        {guide.ethics.map((q,i) => (
+          <div key={i} style={{ padding:"14px 0", borderBottom:"1px solid #f0f0f0", display:"flex", gap:16, alignItems:"flex-start" }}>
+            <div style={{ width:20, height:20, border:"1.5px solid #ddd", borderRadius:3, flexShrink:0, marginTop:1 }} />
+            <div style={{ fontSize:14, lineHeight:1.5, color:"#333" }}>{q}</div>
+          </div>
+        ))}
+        <div style={{ marginTop:28, padding:"18px 22px", background:"#fafafa", borderRadius:6, borderLeft:"3px solid #059669" }}>
+          <div style={{ fontSize:14, lineHeight:1.6, color:"#333" }}><strong style={{ fontWeight:600 }}>Guiding principle:</strong> Every script should leave the viewer genuinely smarter than before they watched. The goal is to teach clearly and memorably -- not to trick people into watching or following.</div>
+        </div>
+      </div>)}
+
+      {/* REFERENCES */}
+      {view==="refs" && (<div>
+        <h2 style={{ fontSize:18, fontWeight:400, marginBottom:6 }}>All references</h2>
+        <p style={{ fontSize:13, color:"#888", fontFamily:"sans-serif", marginBottom:24 }}>Sources verified against original URLs. Notes flag what the source actually says vs. common misquotations.</p>
+        {Object.entries(references).map(([id,r]) => { const used = eps.filter(e=>(e.refs||[]).includes(id)).map(e=>"EP "+String(e.ep).padStart(2,"0")); return (
+          <div key={id} style={{ padding:"10px 0", borderBottom:"1px solid #f0f0f0" }}>
+            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", gap:12 }}>
+              <a href={r.url} target="_blank" rel="noopener noreferrer" style={{ fontSize:13, fontFamily:"sans-serif", color:"#2563eb", textDecoration:"none", lineHeight:1.4 }}>{r.label}</a>
+              <span style={{ fontSize:10, fontFamily:"sans-serif", color:"#bbb", whiteSpace:"nowrap", flexShrink:0 }}>{used.join(", ")}</span>
+            </div>
+            {r.note && <div style={{ fontSize:12, fontFamily:"sans-serif", color:"#888", marginTop:4, lineHeight:1.5 }}>{r.note}</div>}
+          </div>
+        );})}
+      </div>)}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
