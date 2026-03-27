@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Layer by Layer</title>
+  <title>Content Hub</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { background: #fff; -webkit-font-smoothing: antialiased; }
@@ -435,10 +435,78 @@ const contentData = {
   }
 };
 
-const guide = contentData.guide;
-const references = contentData.references;
+const slideFactData = {
+  "sparks": [
+    { "spark": "Black holes might contain entire universes inside them \u2014 holographic principle angle?", "tags": ["cosmology", "mystery"], "added": "2026-03-26" },
+    { "spark": "Octopuses edit their own RNA \u2014 what if humans could do that?", "tags": ["biology", "science"], "added": "2026-03-26" },
+    { "spark": "The Wow! Signal in 1977 \u2014 72 seconds of signal from space, never repeated, never explained", "tags": ["space", "mystery"], "added": "2026-03-26" }
+  ],
+  "episodes": [
+    { "ep":1, "status":"draft", "pillar":"\uD83D\uDD2E", "pillarName":"Mystery", "angle":"Unsolved", "concept":"Fermi Paradox", "brand":null, "tags":["aliens","probability","great-filter"], "notes":"", "hook":"Do you know there are roughly 200 billion trillion stars in the observable universe -- yet we've found zero evidence of intelligent life? Physicist Enrico Fermi asked: where is everybody?", "story":"In 1950, over lunch at Los Alamos, physicist Enrico Fermi made a simple calculation. Given the age of the universe, the number of stars, and the probability of habitable planets, the galaxy should be teeming with civilizations. Many should be millions of years older than us. Yet there's silence. No signals, no probes, no evidence.", "transition":"Dozens of proposed solutions exist. But one is particularly unsettling.", "insight":"The Great Filter theory suggests that somewhere between dead matter and galaxy-spanning civilization, there's a barrier almost no species passes. The question is: is the filter behind us or ahead of us? If it's behind us -- say, the leap from single cells to multicellular life -- we're rare but lucky. If it's ahead -- say, every civilization destroys itself with its own technology -- then our future is far more fragile than we think. Every time we discover simple life on another world, it's actually bad news. It means the filter is more likely still ahead.", "lesson":"The silence of the cosmos might be the loudest warning we'll ever receive. Either life is astronomically rare, or civilizations don't tend to last. Both answers should change how we think about our own.", "refs":[], "added":"2026-03-26" },
+    { "ep":2, "status":"draft", "pillar":"\uD83D\uDD75\uFE0F", "pillarName":"Conspiracy Theory", "angle":"Simulation", "concept":"Simulation hypothesis", "brand":null, "tags":["philosophy","computation","reality"], "notes":"", "hook":"Do you know that some physicists take seriously the idea that we might be living inside a simulation? And the math is surprisingly hard to refute.", "story":"In 2003, philosopher Nick Bostrom published a paper arguing that at least one of three things must be true: civilizations go extinct before creating simulations, advanced civilizations choose not to simulate, or we are almost certainly living in a simulation. His logic: if simulated beings vastly outnumber real ones, any random conscious being is statistically more likely to be simulated.", "transition":"Most dismissed it as philosophy. Then physicists started finding strange coincidences.", "insight":"Some physicists have noted that the universe behaves oddly like a computation. It has a maximum speed limit (light), a minimum resolution (Planck length), and information seems to be fundamental -- as physicist John Wheeler put it, 'it from bit.' Quantum particles only resolve their state when observed, like a video game rendering only what the player sees. None of this proves simulation. But it means the hypothesis is not easily falsifiable -- which, in science, makes it uncomfortably persistent.", "lesson":"Whether we live in base reality or not, the question itself reveals something real: the deeper we look at the universe, the more it resembles information rather than matter.", "refs":[], "added":"2026-03-26" },
+    { "ep":3, "status":"draft", "pillar":"\uD83D\uDD2C", "pillarName":"Science Knowledge", "angle":"Mind-bending", "concept":"Cosmic time dilation", "brand":null, "tags":["time","relativity","gps"], "notes":"", "hook":"Do you know that your head ages faster than your feet? It's not science fiction. It's general relativity.", "story":"In 2010, physicists at the National Institute of Standards and Technology measured a difference in time between two atomic clocks placed just 33 centimeters apart in height. The higher clock ticked faster. Gravity literally slows time down -- the closer you are to Earth's center, the slower your clock runs.", "transition":"Now imagine what happens when you scale this up to the cosmos.", "insight":"Near a black hole, time slows so dramatically that one hour on its surface could equal years far away. GPS satellites already correct for this -- without relativity adjustments, your phone's location would drift by kilometers per day. Time is not a constant. It bends with gravity. And every science fiction story about time travel near black holes is rooted in real, measured physics.", "lesson":"The universe doesn't run on a single clock. Time itself is flexible -- shaped by mass and motion. What feels absolute is anything but.", "refs":[], "added":"2026-03-26" },
+    { "ep":4, "status":"draft", "pillar":"\uD83D\uDD2E", "pillarName":"Mystery", "angle":"Existential", "concept":"Heat death of the universe", "brand":null, "tags":["thermodynamics","entropy","far-future"], "notes":"", "hook":"Do you know the universe has an expiration date? Not billions of years from now. Trillions upon trillions.", "story":"The Second Law of Thermodynamics says entropy -- disorder -- always increases in a closed system. Stars burn fuel and die. Energy spreads out. Over incomprehensible timescales, every star will burn out, every black hole will evaporate through Hawking radiation, and the universe will reach a state of maximum entropy.", "transition":"Scientists call this the Heat Death. And it raises a question no one can answer yet.", "insight":"In roughly 10^100 years, the last black holes will evaporate. The universe will be a near-perfect void of sparse particles, barely above absolute zero. No energy gradients means no work, no computation, no life as we know it. But some physicists speculate: could quantum fluctuations in that void randomly produce a new Big Bang? Could the universe be cyclical? We don't know. The math allows it, but we can't test it.", "lesson":"Everything we see -- stars, galaxies, life itself -- exists in a brief window of cosmic habitability. The universe won't end with a bang. It will simply... stop happening.", "refs":[], "added":"2026-03-26" },
+    { "ep":5, "status":"draft", "pillar":"\uD83D\uDD2C", "pillarName":"Science Knowledge", "angle":"Alien on Earth", "concept":"Octopus intelligence", "brand":null, "tags":["cognition","evolution","cephalopods"], "notes":"", "hook":"Do you know that octopuses have three hearts, blue blood, and a brain that wraps around their throat? They're the closest thing to aliens on Earth.", "story":"Octopuses diverged from our evolutionary line over 500 million years ago. They evolved complex intelligence completely independently from mammals. Each of their eight arms has its own cluster of neurons -- roughly two-thirds of their neurons are in the arms, not the brain. An arm can taste, touch, and make decisions even when severed.", "transition":"But what's truly strange is what they can do with that intelligence.", "insight":"Octopuses have been documented opening jars from the inside, escaping aquarium tanks, using coconut shells as portable shelters, and even turning off lights by squirting water at bulbs. They can change color, texture, and shape in milliseconds. Some species edit their own RNA to adapt to cold water -- a trick almost no other animal uses. Their intelligence evolved under completely different pressures than ours, yet arrived at problem-solving, tool use, and curiosity.", "lesson":"Intelligence isn't one path. It evolved at least twice on this planet through entirely different routes. If it happened here, the odds it happened elsewhere in the universe just got much higher.", "refs":[], "added":"2026-03-26" },
+    { "ep":6, "status":"draft", "pillar":"\uD83D\uDD75\uFE0F", "pillarName":"Conspiracy Theory", "angle":"Cover-up?", "concept":"Dark matter", "brand":null, "tags":["physics","invisible-universe","unknown"], "notes":"", "hook":"Do you know that 85% of all matter in the universe is completely invisible? Scientists call it dark matter. Nobody knows what it is.", "story":"In the 1930s, astronomer Fritz Zwicky noticed that galaxies in clusters were moving too fast. There wasn't enough visible mass to hold them together. They should have flown apart. He proposed that unseen matter -- 'dunkle Materie' -- must be providing the extra gravity. For decades, most physicists ignored him.", "transition":"Then in the 1970s, astronomer Vera Rubin proved he was right. And the mystery only deepened.", "insight":"Rubin measured the rotation of galaxies and found stars at the edges orbiting just as fast as those near the center. Impossible, unless massive invisible matter surrounded each galaxy like a halo. We now know dark matter makes up about 85% of all matter. It doesn't emit, absorb, or reflect light. It passes through everything. Billions of dark matter particles may be passing through your body every second. Decades of experiments -- underground detectors, particle colliders, space telescopes -- have failed to identify what it actually is.", "lesson":"Everything we can see -- stars, planets, people -- makes up only 15% of the matter in the universe. We've built an entire civilization on the thin slice of reality we can detect.", "refs":[], "added":"2026-03-26" },
+    { "ep":7, "status":"draft", "pillar":"\uD83D\uDD2C", "pillarName":"Science Knowledge", "angle":"Quantum strangeness", "concept":"Quantum entanglement", "brand":null, "tags":["quantum-physics","communication","spooky-action"], "notes":"", "hook":"Do you know that two particles can be connected so deeply that measuring one instantly affects the other -- no matter the distance?", "story":"In 2017, Chinese scientists used the satellite Micius to demonstrate quantum entanglement over a record distance of 1,200 kilometers. When they measured one photon's state in space, its entangled partner on Earth showed the correlated result instantly -- faster than any signal could travel between them.", "transition":"Einstein called this 'spooky action at a distance.' He thought it proved quantum mechanics was incomplete.", "insight":"But experiments since the 1980s -- especially Alain Aspect's Nobel Prize-winning work -- have confirmed it's real. Entangled particles share a connection that defies our everyday understanding of space. It's not sending information faster than light. It's that the particles were never truly separate. China is already building quantum communication networks using this principle. One day, it could mean unhackable encryption across the planet.", "lesson":"At the quantum level, separation might be an illusion. Two things born together can stay connected across any distance. The universe is stranger than science fiction imagined.", "refs":[], "added":"2026-03-26" },
+    { "ep":8, "status":"draft", "pillar":"\uD83D\uDD2E", "pillarName":"Mystery", "angle":"Scale shock", "concept":"Observable universe limits", "brand":null, "tags":["cosmology","light-speed","expansion"], "notes":"", "hook":"Do you know that 95% of the galaxies we can see are already unreachable? Even at the speed of light, we'd never get there.", "story":"The observable universe is 93 billion light-years across. Light from its edge has traveled for 13.8 billion years to reach us. But here's the paradox: the universe has been expanding the entire time. The galaxies that emitted that light are now 46 billion light-years away -- far beyond where light speed alone would suggest.", "transition":"And the expansion is accelerating. Which means something unsettling.", "insight":"Dark energy is pushing galaxies apart faster and faster. Beyond a certain distance -- called the cosmic event horizon -- space itself expands faster than light can cross it. Those galaxies aren't just far away. They're receding from us faster than the speed of light. Not because they're moving through space that fast, but because the space between us is stretching. Every year, more galaxies cross that horizon and vanish from our observable universe forever.", "lesson":"We exist on an island of visibility in a universe far larger than we'll ever see. The cosmos isn't just vast. It's actively hiding itself from us.", "refs":[], "added":"2026-03-26" },
+    { "ep":9, "status":"draft", "pillar":"\uD83D\uDD75\uFE0F", "pillarName":"Conspiracy Theory", "angle":"Hidden history", "concept":"Panspermia", "brand":null, "tags":["origin-of-life","space","bacteria"], "notes":"", "hook":"Do you know that life on Earth might not have started on Earth? Some scientists think we're all descended from organisms that arrived on meteorites.", "story":"In 1996, NASA scientists announced they found possible microbial fossils inside a Martian meteorite called ALH84001. The claim was controversial, but it reignited a serious scientific debate. In 2019, Japanese researchers found that bacteria colonies can survive in space for at least three years -- exposed and unshielded on the exterior of the International Space Station.", "transition":"If microbes can survive the vacuum of space, the question changes entirely.", "insight":"Panspermia -- the idea that life spreads between planets and star systems via asteroids and comets -- was once fringe science. Now it's studied seriously. We know that rocks blasted off Mars by asteroid impacts have landed on Earth. We know extremophile bacteria survive conditions as harsh as space. Some astrobiologists suggest life could seed entire galaxies over millions of years, hitching rides on debris. Earth may not be life's birthplace. It may just be one of its destinations.", "lesson":"We assume life began here because we're here. But the raw ingredients of life are everywhere in the universe. The question isn't whether life can exist elsewhere. It's whether it's been traveling all along.", "refs":[], "added":"2026-03-26" },
+    { "ep":10, "status":"draft", "pillar":"\uD83D\uDD2C", "pillarName":"Science Knowledge", "angle":"Hidden ability", "concept":"Tardigrade survival", "brand":null, "tags":["extremophiles","space-biology","resilience"], "notes":"", "hook":"Do you know there's a creature that survives the vacuum of space, radiation, and boiling water? It's smaller than a grain of sand.", "story":"In 2007, the European Space Agency sent tardigrades -- microscopic animals less than 1mm long -- into low Earth orbit. They were exposed to the vacuum of space, cosmic radiation, and UV light for 10 days. When brought back, many revived and reproduced normally.", "transition":"But surviving space is just one item on their resume.", "insight":"Tardigrades enter a state called cryptobiosis -- they expel nearly all water from their bodies and form a glass-like shell called a tun. In this state, they've survived temperatures from -272C to 150C, pressures six times higher than the deepest ocean trench, and radiation hundreds of times the lethal human dose. Scientists studying their proteins have found they form a unique shield around DNA. Some researchers are exploring whether these proteins could one day protect human cells.", "lesson":"Life doesn't just adapt to environments. It can engineer survival at the molecular level. The blueprint for extreme resilience already exists in nature.", "refs":[], "added":"2026-03-26" },
+    { "ep":11, "status":"draft", "pillar":"\uD83D\uDD2E", "pillarName":"Mystery", "angle":"Consciousness", "concept":"The hard problem of consciousness", "brand":null, "tags":["neuroscience","philosophy","awareness"], "notes":"", "hook":"Do you know that science can map every neuron in your brain -- but still can't explain why you experience anything at all?", "story":"In 1995, philosopher David Chalmers coined 'the hard problem of consciousness.' We can explain how the brain processes light into signals. We can trace the neural pathways. But we cannot explain why there's a subjective experience of seeing red. Why does it feel like something to be you?", "transition":"Decades later, with all our brain scanning technology, we're no closer to answering it.", "insight":"Some neuroscientists believe consciousness emerges from complexity -- enough connections create awareness. Others, like physicist Roger Penrose, suggest quantum processes in microtubules inside neurons play a role. A growing number of scientists explore panpsychism -- the idea that consciousness is a fundamental property of matter, like mass or charge. Not that rocks think, but that experience exists at every scale. We've built AI that can beat us at chess, write poetry, and diagnose disease. But we have no idea if it experiences anything.", "lesson":"The most familiar thing in the universe -- your own awareness -- is the one thing science cannot yet explain. We understand the stars better than we understand what it means to look at them.", "refs":[], "added":"2026-03-26" },
+    { "ep":12, "status":"draft", "pillar":"\uD83D\uDD75\uFE0F", "pillarName":"Conspiracy Theory", "angle":"What-if", "concept":"Multiverse theory", "brand":null, "tags":["quantum-mechanics","parallel-worlds","many-worlds"], "notes":"", "hook":"Do you know that one interpretation of quantum mechanics says every decision you've ever made created a parallel universe where you chose differently?", "story":"In 1957, physicist Hugh Everett III proposed the Many-Worlds Interpretation. In standard quantum mechanics, a particle exists in multiple states until observed -- then it 'collapses' into one. Everett said: what if it doesn't collapse? What if every possible outcome happens, each in its own branching universe?", "transition":"For decades, this was considered fringe. Then serious physicists started defending it.", "insight":"Today, Many-Worlds is one of the leading interpretations of quantum mechanics, supported by physicists like Sean Carroll and David Deutsch. The math works without needing the mysterious 'collapse.' Every quantum event -- every particle interaction, everywhere in the universe -- branches reality. The number of parallel universes would be incomprehensibly vast. You can't visit them. You can't detect them. But the equations don't forbid them. Some cosmologists argue the multiverse is the simplest explanation for why quantum mechanics works the way it does.", "lesson":"We might not live in a universe. We might live in one branch of an endlessly splitting tree. Every path not taken might still be taken -- just not by this version of you.", "refs":[], "added":"2026-03-26" }
+  ],
+  "references": {},
+  "guide": {
+    "hookFormulas": [
+      { "id":"A", "name":"Do you know + Impossible-sounding fact", "template":"\"Do you know that [thing that sounds impossible]? It's not science fiction. It's [real science].\"", "why":"Opens with genuine wonder -- the viewer's curiosity is rewarded with a real fact, not clickbait", "examples":["Do you know your head ages faster than your feet? It's not science fiction. It's general relativity.", "Do you know there's a creature that survives the vacuum of space? It's smaller than a grain of sand."] },
+      { "id":"B", "name":"Do you know + Scale shock", "template":"\"Do you know that [mind-bending number or scale]? [One sentence that makes it feel real].\"", "why":"Numbers that defy intuition create an immediate urge to understand", "examples":["Do you know there are more stars in the universe than grains of sand on Earth? And most of their light will never reach us.", "Do you know the universe has an expiration date? Not billions of years. Trillions upon trillions."] },
+      { "id":"C", "name":"Do you know + Hidden connection", "template":"\"Do you know that [familiar thing] is actually [unexpected deeper truth]?\"", "why":"Reframes something everyday into something profound -- makes the viewer see their world differently", "examples":["Do you know that GPS would fail within hours without Einstein's relativity corrections?", "Do you know that the atoms in your body were forged inside dying stars?"] },
+      { "id":"D", "name":"Do you know + Unsolved mystery", "template":"\"Do you know that [prestigious scientists] still can't explain [phenomenon]? Here's what we know so far.\"", "why":"Positions the viewer at the edge of human knowledge -- they feel like insiders to an ongoing mystery", "examples":["Do you know physicists still can't find 95% of the universe? They call it dark matter and dark energy.", "Do you know we still don't know why we sleep? Every theory has holes."] },
+      { "id":"E", "name":"Do you know + Earthbound alien", "template":"\"Do you know that [organism/phenomenon] on Earth already does [sci-fi thing]? [Bridge to real science].\"", "why":"Grounds sci-fi concepts in reality -- makes the viewer realize the future is already here in nature", "examples":["Do you know octopuses edit their own RNA? It's something almost no other animal can do.", "Do you know there's a jellyfish that can reverse its own aging? Scientists are studying how."] }
+    ],
+    "flow": [
+      { "label":"Hook", "time":"0-5s", "purpose":"A 'Do you know...' question with a genuinely surprising, accurate fact", "viewer":"Wait, really? I had no idea..." },
+      { "label":"Story", "time":"5-25s", "purpose":"The real science or history behind it: who discovered it, what experiment proved it, what was observed", "viewer":"Okay this is real -- tell me more" },
+      { "label":"Transition", "time":"25-30s", "purpose":"Pivot from the specific fact to its bigger, stranger implication", "viewer":"Wait, it goes even deeper?" },
+      { "label":"Insight", "time":"30-45s", "purpose":"The sci-fi-level implication grounded in real science -- what it means for the universe, life, or our future", "viewer":"My mind is blown but this is actually real" },
+      { "label":"Lesson", "time":"45-55s", "purpose":"A reflective takeaway that reframes how the viewer sees reality", "viewer":"I'll never look at this the same way" },
+      { "label":"CTA", "time":"55-60s", "purpose":"Content is complete. Invite them to explore more", "viewer":"I need more of this" }
+    ],
+    "transitions": [
+      { "type":"Scale shift", "example":"Now imagine what happens when you scale this up...", "when":"The specific fact has a much larger cosmic implication" },
+      { "type":"Unsettling implication", "example":"And that raises a question no one can answer yet...", "when":"The science leads to an open mystery" },
+      { "type":"Plot twist", "example":"But what's truly strange is what happened next...", "when":"The discovery led somewhere unexpected" },
+      { "type":"Hidden connection", "example":"And this connects to something you experience every day...", "when":"An abstract concept has a tangible everyday effect" },
+      { "type":"Debate opener", "example":"Most dismissed it. Then the evidence started piling up...", "when":"A controversial idea gained scientific support" },
+      { "type":"Existential pivot", "example":"But the real question isn't how. It's what it means for us...", "when":"The science has philosophical implications for humanity" }
+    ],
+    "rules": [
+      "Every hook starts with 'Do you know...'",
+      "All claims must be factually accurate and based on real science",
+      "Clearly distinguish established science from speculative theory",
+      "~150-170 words total for 60 seconds",
+      "New visual on screen every 3-5 seconds",
+      "Present tense when possible",
+      "8-12 words per sentence, never longer than 18",
+      "No filler words (basically, actually, you see)",
+      "Ground sci-fi implications in real, published research",
+      "Never overstate -- use 'some scientists suggest' not 'scientists have proven' for speculative ideas",
+      "Inspire wonder, not fear -- even dark topics should leave the viewer thinking, not anxious"
+    ],
+    "ethics": [
+      "Is the hook factually accurate? Can I cite a real source for this claim?",
+      "Am I distinguishing between established science and speculative theory?",
+      "Would a scientist in this field feel fairly represented by how I framed their work?",
+      "Am I inspiring curiosity, not manufacturing fear or anxiety?",
+      "Does the lesson leave the viewer with wonder, not dread?",
+      "Am I honest about what we don't know, rather than presenting speculation as fact?"
+    ]
+  }
+};
 
-const pColors = { "\u{1F9E0}":{bg:"#F5F3FF",t:"#5B21B6",l:"#EDE9FE"}, "\u{1F4E3}":{bg:"#EFF6FF",t:"#1E40AF",l:"#DBEAFE"}, "\u{1F916}":{bg:"#FFF7ED",t:"#9A3412",l:"#FFEDD5"}, "\u2699\uFE0F":{bg:"#F0FDF4",t:"#166534",l:"#DCFCE7"} };
+const channelDataMap = { layer: contentData, slide: slideFactData };
+
+const pColors = { "\u{1F9E0}":{bg:"#F5F3FF",t:"#5B21B6",l:"#EDE9FE"}, "\u{1F4E3}":{bg:"#EFF6FF",t:"#1E40AF",l:"#DBEAFE"}, "\u{1F916}":{bg:"#FFF7ED",t:"#9A3412",l:"#FFEDD5"}, "\u2699\uFE0F":{bg:"#F0FDF4",t:"#166534",l:"#DCFCE7"}, "\uD83D\uDD2E":{bg:"#FDF4FF",t:"#7E22CE",l:"#FAE8FF"}, "\uD83D\uDD75\uFE0F":{bg:"#FFF1F2",t:"#9F1239",l:"#FFE4E6"}, "\uD83D\uDD2C":{bg:"#F0FDFA",t:"#115E59",l:"#CCFBF1"} };
 const sMeta = { hook:{label:"Hook",time:"0-5s",color:"#dc2626"}, story:{label:"Story",time:"5-25s",color:"#d97706"}, transition:{label:"Transition",time:"25-30s",color:"#7c3aed"}, insight:{label:"Insight",time:"30-45s",color:"#2563eb"}, lesson:{label:"Lesson",time:"45-55s",color:"#059669"} };
 const sKeys = ["hook","story","transition","insight","lesson"];
 const flowColors = ["#dc2626","#d97706","#7c3aed","#2563eb","#059669","#6b7280"];
@@ -493,16 +561,19 @@ function TagList({ tags }) {
   );
 }
 
-function App() {
+function ChannelApp({ config, onHome }) {
+  const cData = channelDataMap[config.id] || contentData;
+  const guide = cData.guide;
+  const references = cData.references;
   const [eps, setEps] = useState(() => {
-    try { const s = localStorage.getItem("lbl_episodes"); return s ? JSON.parse(s) : contentData.episodes; } catch(e) { return contentData.episodes; }
+    try { const s = localStorage.getItem(config.epKey); return s ? JSON.parse(s) : cData.episodes; } catch(e) { return cData.episodes; }
   });
   const [sparks, setSparks] = useState(() => {
-    try { const s = localStorage.getItem("lbl_sparks"); return s ? JSON.parse(s) : contentData.sparks; } catch(e) { return contentData.sparks; }
+    try { const s = localStorage.getItem(config.sparksKey); return s ? JSON.parse(s) : cData.sparks; } catch(e) { return cData.sparks; }
   });
 
-  useEffect(() => { localStorage.setItem("lbl_episodes", JSON.stringify(eps)); }, [eps]);
-  useEffect(() => { localStorage.setItem("lbl_sparks", JSON.stringify(sparks)); }, [sparks]);
+  useEffect(() => { localStorage.setItem(config.epKey, JSON.stringify(eps)); }, [eps, config.epKey]);
+  useEffect(() => { localStorage.setItem(config.sparksKey, JSON.stringify(sparks)); }, [sparks, config.sparksKey]);
   const [view, setView] = useState("calendar");
   const [selIdx, setSelIdx] = useState(null);
   const [filter, setFilter] = useState("all");
@@ -555,7 +626,7 @@ function App() {
     const ep = eps[idx];
     setLoading(idx + "-" + field);
     try {
-      const sys = "You rewrite one section of a 60-second marketing video script for \"Layer by Layer.\" Brand-story format: Hook > Story > Transition > Insight > Lesson. Concept demonstrated through a real brand BEFORE being named. All claims factually accurate. Frame as understanding people, never manipulation. Short sentences, 8-12 words avg, max 18. Present tense.";
+      const sys = "You rewrite one section of a 60-second marketing video script for \"" + config.name + ".\" Brand-story format: Hook > Story > Transition > Insight > Lesson. Concept demonstrated through a real brand BEFORE being named. All claims factually accurate. Frame as understanding people, never manipulation. Short sentences, 8-12 words avg, max 18. Present tense.";
       const extra = userPrompt ? "\n\nUser instruction: " + userPrompt : "";
       const msg = sys + "\n\nEpisode " + ep.ep + ": \"" + ep.concept + "\" using " + ep.brand + ".\nCurrent " + field + ": \"" + ep[field] + "\"\nFull context -- hook: \"" + ep.hook + "\" | story: \"" + ep.story + "\" | transition: \"" + ep.transition + "\" | insight: \"" + ep.insight + "\" | lesson: \"" + ep.lesson + "\"" + extra + "\n\nRewrite ONLY the " + field + ". Return ONLY the rewritten text.";
       const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent?key=" + apiKey, {
@@ -623,7 +694,8 @@ function App() {
     <div style={{ fontFamily:'"Georgia","Times New Roman",serif', color:"#1a1a1a", maxWidth:680, margin:"0 auto", padding:"40px 24px" }}>
       {/* Header */}
       <div style={{ marginBottom:32, borderBottom:"1px solid #e5e5e5", paddingBottom:20 }}>
-        <h1 style={{ fontSize:26, fontWeight:400, letterSpacing:"-0.02em", margin:0 }}>Layer by Layer</h1>
+        <button onClick={onHome} style={{ border:"none", background:"none", cursor:"pointer", fontSize:12, fontFamily:"sans-serif", color:"#999", padding:0, marginBottom:16 }}>{"\u2190"} Back to Home</button>
+        <h1 style={{ fontSize:26, fontWeight:400, letterSpacing:"-0.02em", margin:0 }}>{config.name}</h1>
         <p style={{ fontSize:13, color:"#888", margin:"6px 0 0", fontFamily:"sans-serif" }}>Content Calendar + Script Guide | Fact-checked | Editable + AI Rewrite + Undo/Redo</p>
         <div style={{ display:"flex", gap:12, marginTop:12, flexWrap:"wrap" }}>
           {statusOrder.map(s => statusCounts[s] > 0 ? (
@@ -693,7 +765,7 @@ function App() {
       {/* CALENDAR LIST */}
       {view==="calendar" && selIdx===null && (<div>
         <div style={{ display:"flex", gap:6, marginBottom:12, flexWrap:"wrap" }}>
-          {[{k:"all",l:"All"},{k:"\u{1F9E0}",l:"\u{1F9E0} Psych"},{k:"\u{1F4E3}",l:"\u{1F4E3} Strategy"},{k:"\u{1F916}",l:"\u{1F916} AI"},{k:"\u2699\uFE0F",l:"\u2699\uFE0F Auto"}].map(f => (
+          {(config.id === "slide" ? [{k:"all",l:"All"},{k:"\uD83D\uDD2E",l:"\uD83D\uDD2E Mystery"},{k:"\uD83D\uDD75\uFE0F",l:"\uD83D\uDD75\uFE0F Conspiracy"},{k:"\uD83D\uDD2C",l:"\uD83D\uDD2C Science"}] : [{k:"all",l:"All"},{k:"\u{1F9E0}",l:"\u{1F9E0} Psych"},{k:"\u{1F4E3}",l:"\u{1F4E3} Strategy"},{k:"\u{1F916}",l:"\u{1F916} AI"},{k:"\u2699\uFE0F",l:"\u2699\uFE0F Auto"}]).map(f => (
             <button key={f.k} onClick={() => setFilter(f.k)} style={{ padding:"5px 12px", fontSize:12, fontFamily:"sans-serif", border:filter===f.k?"1px solid #1a1a1a":"1px solid #ddd", borderRadius:16, background:filter===f.k?"#1a1a1a":"#fff", color:filter===f.k?"#fff":"#666", cursor:"pointer" }}>{f.l}</button>
           ))}
         </div>
@@ -735,8 +807,8 @@ function App() {
           </div>
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, marginBottom:12 }}>
             <div>
-              <label style={{ fontSize:10, fontFamily:"sans-serif", color:"#aaa", textTransform:"uppercase", letterSpacing:"0.04em" }}>Brand</label>
-              <input value={selEp.brand || ""} onChange={e => updateField(selIdx, "brand", e.target.value)} placeholder="e.g. Nike - Just Do It" style={{ width:"100%", fontSize:13, fontFamily:"sans-serif", padding:"6px 8px", border:"1px solid #eee", borderRadius:4, background:"#fafafa", boxSizing:"border-box" }} />
+              <label style={{ fontSize:10, fontFamily:"sans-serif", color:"#aaa", textTransform:"uppercase", letterSpacing:"0.04em" }}>{config.id === "slide" ? "Topic" : "Brand"}</label>
+              <input value={selEp.brand || ""} onChange={e => updateField(selIdx, "brand", e.target.value)} placeholder={config.id === "slide" ? "e.g. Quantum physics" : "e.g. Nike - Just Do It"} style={{ width:"100%", fontSize:13, fontFamily:"sans-serif", padding:"6px 8px", border:"1px solid #eee", borderRadius:4, background:"#fafafa", boxSizing:"border-box" }} />
             </div>
             <div>
               <label style={{ fontSize:10, fontFamily:"sans-serif", color:"#aaa", textTransform:"uppercase", letterSpacing:"0.04em" }}>Concept</label>
@@ -746,12 +818,18 @@ function App() {
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:8, marginBottom:12 }}>
             <div>
               <label style={{ fontSize:10, fontFamily:"sans-serif", color:"#aaa", textTransform:"uppercase", letterSpacing:"0.04em" }}>Pillar</label>
-              <select value={selEp.pillar || ""} onChange={e => { const p = e.target.value; const names = {"\u{1F9E0}":"Consumer Psychology","\u{1F4E3}":"Marketing Strategy","\u{1F916}":"AI in Marketing","\u2699\uFE0F":"Workflow Automation"}; const next = [...eps]; next[selIdx] = { ...next[selIdx], pillar: p || null, pillarName: names[p] || null }; setEps(next); }} style={{ width:"100%", fontSize:12, fontFamily:"sans-serif", padding:"6px 8px", border:"1px solid #eee", borderRadius:4, background:"#fafafa" }}>
+              <select value={selEp.pillar || ""} onChange={e => { const p = e.target.value; const names = config.id === "slide" ? {"\uD83D\uDD2E":"Mystery","\uD83D\uDD75\uFE0F":"Conspiracy Theory","\uD83D\uDD2C":"Science Knowledge"} : {"\u{1F9E0}":"Consumer Psychology","\u{1F4E3}":"Marketing Strategy","\u{1F916}":"AI in Marketing","\u2699\uFE0F":"Workflow Automation"}; const next = [...eps]; next[selIdx] = { ...next[selIdx], pillar: p || null, pillarName: names[p] || null }; setEps(next); }} style={{ width:"100%", fontSize:12, fontFamily:"sans-serif", padding:"6px 8px", border:"1px solid #eee", borderRadius:4, background:"#fafafa" }}>
                 <option value="">-- pick --</option>
-                <option value={"\u{1F9E0}"}>{"\u{1F9E0}"} Consumer Psychology</option>
-                <option value={"\u{1F4E3}"}>{"\u{1F4E3}"} Marketing Strategy</option>
-                <option value={"\u{1F916}"}>{"\u{1F916}"} AI in Marketing</option>
-                <option value={"\u2699\uFE0F"}>{"\u2699\uFE0F"} Workflow Automation</option>
+                {config.id === "slide" ? (<>
+                  <option value={"\uD83D\uDD2E"}>{"\uD83D\uDD2E"} Mystery</option>
+                  <option value={"\uD83D\uDD75\uFE0F"}>{"\uD83D\uDD75\uFE0F"} Conspiracy Theory</option>
+                  <option value={"\uD83D\uDD2C"}>{"\uD83D\uDD2C"} Science Knowledge</option>
+                </>) : (<>
+                  <option value={"\u{1F9E0}"}>{"\u{1F9E0}"} Consumer Psychology</option>
+                  <option value={"\u{1F4E3}"}>{"\u{1F4E3}"} Marketing Strategy</option>
+                  <option value={"\u{1F916}"}>{"\u{1F916}"} AI in Marketing</option>
+                  <option value={"\u2699\uFE0F"}>{"\u2699\uFE0F"} Workflow Automation</option>
+                </>)}
               </select>
             </div>
             <div>
@@ -888,6 +966,35 @@ function App() {
       </div>)}
     </div>
   );
+}
+
+const configs = {
+  layer: { id: "layer", name: "Layer by Layer", epKey: "lbl_episodes", sparksKey: "lbl_sparks" },
+  slide: { id: "slide", name: "Slide Fact", epKey: "sfact_episodes", sparksKey: "sfact_sparks" }
+};
+
+function Home({ onSelect }) {
+  return (
+    <div style={{ fontFamily:'"Georgia","Times New Roman",serif', color:"#1a1a1a", maxWidth:680, margin:"0 auto", padding:"80px 24px", textAlign:"center" }}>
+      <h1 style={{ fontSize:32, fontWeight:400, marginBottom:16, letterSpacing:"-0.02em" }}>Content Hub</h1>
+      <p style={{ fontSize:15, color:"#666", fontFamily:"sans-serif", marginBottom:48 }}>Select a channel to manage its content.</p>
+      
+      <div style={{ display:"grid", gap:16, maxWidth:320, margin:"0 auto" }}>
+        <button onClick={() => onSelect('layer')} style={{ padding:"20px", fontSize:16, fontFamily:"sans-serif", fontWeight:600, border:"1px solid #e5e5e5", borderRadius:12, background:"#fff", cursor:"pointer", outline:"none", transition:"all 0.2s ease" }} onMouseEnter={e=>{e.currentTarget.style.borderColor="#ccc"; e.currentTarget.style.boxShadow="0 4px 12px rgba(0,0,0,0.05)"}} onMouseLeave={e=>{e.currentTarget.style.borderColor="#e5e5e5"; e.currentTarget.style.boxShadow="none"}}>
+          Layer by Layer
+        </button>
+        <button onClick={() => onSelect('slide')} style={{ padding:"20px", fontSize:16, fontFamily:"sans-serif", fontWeight:600, border:"1px solid #e5e5e5", borderRadius:12, background:"#fff", cursor:"pointer", outline:"none", transition:"all 0.2s ease" }} onMouseEnter={e=>{e.currentTarget.style.borderColor="#ccc"; e.currentTarget.style.boxShadow="0 4px 12px rgba(0,0,0,0.05)"}} onMouseLeave={e=>{e.currentTarget.style.borderColor="#e5e5e5"; e.currentTarget.style.boxShadow="none"}}>
+          Slide Fact
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [channel, setChannel] = useState("home");
+  if (channel === "home") return <Home onSelect={setChannel} />;
+  return <ChannelApp config={configs[channel]} onHome={() => setChannel("home")} />;
 }
 
 ReactDOM.createRoot(document.getElementById("root")).render(<App />);

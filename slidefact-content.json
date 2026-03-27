@@ -1,0 +1,440 @@
+{
+  "sparks": [
+    {
+      "spark": "Black holes might contain entire universes inside them \u2014 holographic principle angle?",
+      "tags": [
+        "cosmology",
+        "mystery"
+      ],
+      "added": "2026-03-26"
+    },
+    {
+      "spark": "Octopuses edit their own RNA \u2014 what if humans could do that?",
+      "tags": [
+        "biology",
+        "science"
+      ],
+      "added": "2026-03-26"
+    },
+    {
+      "spark": "The Wow! Signal in 1977 \u2014 72 seconds of signal from space, never repeated, never explained",
+      "tags": [
+        "space",
+        "mystery"
+      ],
+      "added": "2026-03-26"
+    }
+  ],
+  "episodes": [
+    {
+      "ep": 1,
+      "status": "draft",
+      "pillar": "\ud83d\udd2e",
+      "pillarName": "Mystery",
+      "angle": "Unsolved mystery",
+      "concept": "The Wow! Signal",
+      "brand": null,
+      "tags": [
+        "space",
+        "aliens",
+        "radio-signals"
+      ],
+      "notes": "",
+      "hook": "Do you know that astronomers still can't explain a 72-second radio signal received in 1977? Here's what we know so far.",
+      "story": "In 1977, Ohio State University's Big Ear telescope picked up a continuous radio signal from the constellation Sagittarius. It lasted exactly 72 seconds, perfectly matching the signature of an interstellar beacon. The astronomer who saw the data printout just wrote \"Wow!\" next to it.",
+      "transition": "Most dismissed it. Then the evidence started piling up...",
+      "insight": "The signal was exactly 1420 megahertz \u2014 the frequency of neutral hydrogen, the universe's most common element. Scientists argue that any advanced civilization trying to be noticed would broadcast on this exact frequency to punch through cosmic background noise. Despite decades of searching that exact spot in the sky, we've never heard it again.",
+      "lesson": "We might not be alone, but we might be separated by gaps of time so vast that catching a signal is pure luck. The universe might be loud \u2014 we just barely started listening.",
+      "refs": [],
+      "added": "2026-03-26"
+    },
+    {
+      "ep": 2,
+      "status": "draft",
+      "pillar": "\ud83d\udd2c",
+      "pillarName": "Science Knowledge",
+      "angle": "Mind-bending",
+      "concept": "Split-brain consciousness",
+      "brand": null,
+      "tags": [
+        "neuroscience",
+        "consciousness",
+        "brains"
+      ],
+      "notes": "",
+      "hook": "Do you know that splitting a human brain in half might create two separate conscious minds? It's not science fiction. It's neuroscience.",
+      "story": "In the 1960s, surgeons began treating severe epilepsy by cutting the corpus callosum \u2014 the bridge connecting the brain's left and right hemispheres. For the patients, the seizures stopped. But experiments by Nobel laureate Roger Sperry revealed something unsettling.",
+      "transition": "But what's truly strange is what happened next...",
+      "insight": "When researchers showed an image only to the left eye, the patient's left hand could draw it. But the patient's speaking left brain would claim they saw nothing. The hands would even fight each other \u2014 one hand unbuttoning a shirt while the other tried to button it. The two halves seemed to possess separate awareness, making independent decisions.",
+      "lesson": "The 'you' that feels like a single, unbroken stream of consciousness might just be a story your left brain is telling itself. We are vastly more divided than we feel.",
+      "refs": [],
+      "added": "2026-03-26"
+    },
+    {
+      "ep": 3,
+      "status": "draft",
+      "pillar": "\ud83d\udd2e",
+      "pillarName": "Mystery",
+      "angle": "Scale shock",
+      "concept": "Holographic principle",
+      "brand": null,
+      "tags": [
+        "physics",
+        "reality",
+        "black-holes"
+      ],
+      "notes": "",
+      "hook": "Do you know that the entire 3D universe you experience might barely be a projection from a 2D surface? It's not science fiction. It's theoretical physics.",
+      "story": "In the 1990s, physicist Leonard Susskind formalized the Holographic Principle. It was originally proposed to solve a paradox about black holes. When an object falls into a black hole, its 3D information isn't lost inside \u2014 it gets smeared across the 2D surface of the event horizon, like a cosmic barcode.",
+      "transition": "Now imagine what happens when you scale this up...",
+      "insight": "If all the information inside a black hole can be encoded on its boundary, physicists realized the same mathematical rule could apply to the entire universe. Everything you see, touch, and experience in three dimensions might simply be a holographic projection encoded on a flat, distant, two-dimensional boundary of the cosmos. Reality as we know it could be an incredibly detailed illusion.",
+      "lesson": "The deeper we look at nature, the less solid it becomes. The universe isn't made of things. It's fundamentally made of information.",
+      "refs": [],
+      "added": "2026-03-26"
+    },
+    {
+      "ep": 4,
+      "status": "draft",
+      "pillar": "\ud83d\udd2e",
+      "pillarName": "Mystery",
+      "angle": "Unsolved",
+      "concept": "The Great Attractor",
+      "brand": null,
+      "tags": [
+        "space",
+        "galaxies",
+        "gravity"
+      ],
+      "notes": "",
+      "hook": "Do you know astronomers still can't explain what is pulling our entire galaxy toward it at 1.3 million miles per hour? Here's what we know so far.",
+      "story": "The Milky Way, Andromeda, and 100,000 other galaxies are all speeding toward a single point in the universe. They are being reeled in by a massive gravitational anomaly that is tens of thousands of times more massive than our entire galaxy.",
+      "transition": "And that raises a question no one can answer yet...",
+      "insight": "We call it the Great Attractor. It's 150 million light-years away. But we have no idea what it actually is. That's because it sits perfectly behind the \"Zone of Avoidance\" \u2014 the thick, obscuring dust at the center of our own Milky Way. Our own galaxy literally blocks our view of whatever is pulling us in.",
+      "lesson": "We exist on an island of visibility. No matter how advanced our technology gets, our view of reality will always have blind spots baked into it.",
+      "refs": [],
+      "added": "2026-03-26"
+    },
+    {
+      "ep": 5,
+      "status": "draft",
+      "pillar": "\ud83d\udd2c",
+      "pillarName": "Science Knowledge",
+      "angle": "Earthbound alien",
+      "concept": "Biological immortality",
+      "brand": null,
+      "tags": [
+        "biology",
+        "aging",
+        "evolution"
+      ],
+      "notes": "",
+      "hook": "Do you know there's a jellyfish that can actually reverse its own biological aging? Scientists are studying how.",
+      "story": "The Turritopsis dohrnii is a tiny jellyfish barely the size of a pinky nail. When it gets injured, sick, or reaches the end of its life, it performs a biological magic trick. It drops to the ocean floor and transforms backward into a baby polyp, starting its life cycle completely over.",
+      "transition": "But the real question isn't how. It's what it means for us...",
+      "insight": "This creature is technically biologically immortal. It can hit the reset button indefinitely. Scientists are now mapping its DNA to understand how it reprograms adult cells back into stem cells. They're trying to figure out if the key to curing human disease, or halting aging itself, is hiding in its genome.",
+      "lesson": "We often look out at the stars for advanced technology, but the most miraculous engineering is right here on Earth, shaped by millions of years of evolution.",
+      "refs": [],
+      "added": "2026-03-26"
+    },
+    {
+      "ep": 6,
+      "status": "draft",
+      "pillar": "\ud83d\udd75\ufe0f",
+      "pillarName": "Conspiracy Theory",
+      "angle": "Cover-up?",
+      "concept": "Dark matter",
+      "brand": null,
+      "tags": [
+        "physics",
+        "invisible-universe",
+        "unknown"
+      ],
+      "notes": "",
+      "hook": "Do you know that 85% of all matter in the universe is completely invisible? Scientists call it dark matter. Nobody knows what it is.",
+      "story": "In the 1930s, astronomer Fritz Zwicky noticed that galaxies in clusters were moving too fast. There wasn't enough visible mass to hold them together. They should have flown apart. He proposed that unseen matter -- 'dunkle Materie' -- must be providing the extra gravity. For decades, most physicists ignored him.",
+      "transition": "Then in the 1970s, astronomer Vera Rubin proved he was right. And the mystery only deepened.",
+      "insight": "Rubin measured the rotation of galaxies and found stars at the edges orbiting just as fast as those near the center. Impossible, unless massive invisible matter surrounded each galaxy like a halo. We now know dark matter makes up about 85% of all matter. It doesn't emit, absorb, or reflect light. It passes through everything. Billions of dark matter particles may be passing through your body every second. Decades of experiments -- underground detectors, particle colliders, space telescopes -- have failed to identify what it actually is.",
+      "lesson": "Everything we can see -- stars, planets, people -- makes up only 15% of the matter in the universe. We've built an entire civilization on the thin slice of reality we can detect.",
+      "refs": [],
+      "added": "2026-03-26"
+    },
+    {
+      "ep": 7,
+      "status": "draft",
+      "pillar": "\ud83d\udd2c",
+      "pillarName": "Science Knowledge",
+      "angle": "Quantum strangeness",
+      "concept": "Quantum entanglement",
+      "brand": null,
+      "tags": [
+        "quantum-physics",
+        "communication",
+        "spooky-action"
+      ],
+      "notes": "",
+      "hook": "Do you know that two particles can be connected so deeply that measuring one instantly affects the other -- no matter the distance?",
+      "story": "In 2017, Chinese scientists used the satellite Micius to demonstrate quantum entanglement over a record distance of 1,200 kilometers. When they measured one photon's state in space, its entangled partner on Earth showed the correlated result instantly -- faster than any signal could travel between them.",
+      "transition": "Einstein called this 'spooky action at a distance.' He thought it proved quantum mechanics was incomplete.",
+      "insight": "But experiments since the 1980s -- especially Alain Aspect's Nobel Prize-winning work -- have confirmed it's real. Entangled particles share a connection that defies our everyday understanding of space. It's not sending information faster than light. It's that the particles were never truly separate. China is already building quantum communication networks using this principle. One day, it could mean unhackable encryption across the planet.",
+      "lesson": "At the quantum level, separation might be an illusion. Two things born together can stay connected across any distance. The universe is stranger than science fiction imagined.",
+      "refs": [],
+      "added": "2026-03-26"
+    },
+    {
+      "ep": 8,
+      "status": "draft",
+      "pillar": "\ud83d\udd2e",
+      "pillarName": "Mystery",
+      "angle": "Scale shock",
+      "concept": "Observable universe limits",
+      "brand": null,
+      "tags": [
+        "cosmology",
+        "light-speed",
+        "expansion"
+      ],
+      "notes": "",
+      "hook": "Do you know that 95% of the galaxies we can see are already unreachable? Even at the speed of light, we'd never get there.",
+      "story": "The observable universe is 93 billion light-years across. Light from its edge has traveled for 13.8 billion years to reach us. But here's the paradox: the universe has been expanding the entire time. The galaxies that emitted that light are now 46 billion light-years away -- far beyond where light speed alone would suggest.",
+      "transition": "And the expansion is accelerating. Which means something unsettling.",
+      "insight": "Dark energy is pushing galaxies apart faster and faster. Beyond a certain distance -- called the cosmic event horizon -- space itself expands faster than light can cross it. Those galaxies aren't just far away. They're receding from us faster than the speed of light. Not because they're moving through space that fast, but because the space between us is stretching. Every year, more galaxies cross that horizon and vanish from our observable universe forever.",
+      "lesson": "We exist on an island of visibility in a universe far larger than we'll ever see. The cosmos isn't just vast. It's actively hiding itself from us.",
+      "refs": [],
+      "added": "2026-03-26"
+    },
+    {
+      "ep": 9,
+      "status": "draft",
+      "pillar": "\ud83d\udd75\ufe0f",
+      "pillarName": "Conspiracy Theory",
+      "angle": "Hidden history",
+      "concept": "Panspermia",
+      "brand": null,
+      "tags": [
+        "origin-of-life",
+        "space",
+        "bacteria"
+      ],
+      "notes": "",
+      "hook": "Do you know that life on Earth might not have started on Earth? Some scientists think we're all descended from organisms that arrived on meteorites.",
+      "story": "In 1996, NASA scientists announced they found possible microbial fossils inside a Martian meteorite called ALH84001. The claim was controversial, but it reignited a serious scientific debate. In 2019, Japanese researchers found that bacteria colonies can survive in space for at least three years -- exposed and unshielded on the exterior of the International Space Station.",
+      "transition": "If microbes can survive the vacuum of space, the question changes entirely.",
+      "insight": "Panspermia -- the idea that life spreads between planets and star systems via asteroids and comets -- was once fringe science. Now it's studied seriously. We know that rocks blasted off Mars by asteroid impacts have landed on Earth. We know extremophile bacteria survive conditions as harsh as space. Some astrobiologists suggest life could seed entire galaxies over millions of years, hitching rides on debris. Earth may not be life's birthplace. It may just be one of its destinations.",
+      "lesson": "We assume life began here because we're here. But the raw ingredients of life are everywhere in the universe. The question isn't whether life can exist elsewhere. It's whether it's been traveling all along.",
+      "refs": [],
+      "added": "2026-03-26"
+    },
+    {
+      "ep": 10,
+      "status": "draft",
+      "pillar": "\ud83d\udd2c",
+      "pillarName": "Science Knowledge",
+      "angle": "Hidden ability",
+      "concept": "Tardigrade survival",
+      "brand": null,
+      "tags": [
+        "extremophiles",
+        "space-biology",
+        "resilience"
+      ],
+      "notes": "",
+      "hook": "Do you know there's a creature that survives the vacuum of space, radiation, and boiling water? It's smaller than a grain of sand.",
+      "story": "In 2007, the European Space Agency sent tardigrades -- microscopic animals less than 1mm long -- into low Earth orbit. They were exposed to the vacuum of space, cosmic radiation, and UV light for 10 days. When brought back, many revived and reproduced normally.",
+      "transition": "But surviving space is just one item on their resume.",
+      "insight": "Tardigrades enter a state called cryptobiosis -- they expel nearly all water from their bodies and form a glass-like shell called a tun. In this state, they've survived temperatures from -272C to 150C, pressures six times higher than the deepest ocean trench, and radiation hundreds of times the lethal human dose. Scientists studying their proteins have found they form a unique shield around DNA. Some researchers are exploring whether these proteins could one day protect human cells.",
+      "lesson": "Life doesn't just adapt to environments. It can engineer survival at the molecular level. The blueprint for extreme resilience already exists in nature.",
+      "refs": [],
+      "added": "2026-03-26"
+    },
+    {
+      "ep": 11,
+      "status": "draft",
+      "pillar": "\ud83d\udd2e",
+      "pillarName": "Mystery",
+      "angle": "Consciousness",
+      "concept": "The hard problem of consciousness",
+      "brand": null,
+      "tags": [
+        "neuroscience",
+        "philosophy",
+        "awareness"
+      ],
+      "notes": "",
+      "hook": "Do you know that science can map every neuron in your brain -- but still can't explain why you experience anything at all?",
+      "story": "In 1995, philosopher David Chalmers coined 'the hard problem of consciousness.' We can explain how the brain processes light into signals. We can trace the neural pathways. But we cannot explain why there's a subjective experience of seeing red. Why does it feel like something to be you?",
+      "transition": "Decades later, with all our brain scanning technology, we're no closer to answering it.",
+      "insight": "Some neuroscientists believe consciousness emerges from complexity -- enough connections create awareness. Others, like physicist Roger Penrose, suggest quantum processes in microtubules inside neurons play a role. A growing number of scientists explore panpsychism -- the idea that consciousness is a fundamental property of matter, like mass or charge. Not that rocks think, but that experience exists at every scale. We've built AI that can beat us at chess, write poetry, and diagnose disease. But we have no idea if it experiences anything.",
+      "lesson": "The most familiar thing in the universe -- your own awareness -- is the one thing science cannot yet explain. We understand the stars better than we understand what it means to look at them.",
+      "refs": [],
+      "added": "2026-03-26"
+    },
+    {
+      "ep": 12,
+      "status": "draft",
+      "pillar": "\ud83d\udd75\ufe0f",
+      "pillarName": "Conspiracy Theory",
+      "angle": "What-if",
+      "concept": "Multiverse theory",
+      "brand": null,
+      "tags": [
+        "quantum-mechanics",
+        "parallel-worlds",
+        "many-worlds"
+      ],
+      "notes": "",
+      "hook": "Do you know that one interpretation of quantum mechanics says every decision you've ever made created a parallel universe where you chose differently?",
+      "story": "In 1957, physicist Hugh Everett III proposed the Many-Worlds Interpretation. In standard quantum mechanics, a particle exists in multiple states until observed -- then it 'collapses' into one. Everett said: what if it doesn't collapse? What if every possible outcome happens, each in its own branching universe?",
+      "transition": "For decades, this was considered fringe. Then serious physicists started defending it.",
+      "insight": "Today, Many-Worlds is one of the leading interpretations of quantum mechanics, supported by physicists like Sean Carroll and David Deutsch. The math works without needing the mysterious 'collapse.' Every quantum event -- every particle interaction, everywhere in the universe -- branches reality. The number of parallel universes would be incomprehensibly vast. You can't visit them. You can't detect them. But the equations don't forbid them. Some cosmologists argue the multiverse is the simplest explanation for why quantum mechanics works the way it does.",
+      "lesson": "We might not live in a universe. We might live in one branch of an endlessly splitting tree. Every path not taken might still be taken -- just not by this version of you.",
+      "refs": [],
+      "added": "2026-03-26"
+    }
+  ],
+  "references": {},
+  "guide": {
+    "hookFormulas": [
+      {
+        "id": "A",
+        "name": "Do you know + Impossible-sounding fact",
+        "template": "\"Do you know that [thing that sounds impossible]? It's not science fiction. It's [real science].\"",
+        "why": "Opens with genuine wonder -- the viewer's curiosity is rewarded with a real fact, not clickbait",
+        "examples": [
+          "Do you know your head ages faster than your feet? It's not science fiction. It's general relativity.",
+          "Do you know there's a creature that survives the vacuum of space? It's smaller than a grain of sand."
+        ]
+      },
+      {
+        "id": "B",
+        "name": "Do you know + Scale shock",
+        "template": "\"Do you know that [mind-bending number or scale]? [One sentence that makes it feel real].\"",
+        "why": "Numbers that defy intuition create an immediate urge to understand",
+        "examples": [
+          "Do you know there are more stars in the universe than grains of sand on Earth? And most of their light will never reach us.",
+          "Do you know the universe has an expiration date? Not billions of years. Trillions upon trillions."
+        ]
+      },
+      {
+        "id": "C",
+        "name": "Do you know + Hidden connection",
+        "template": "\"Do you know that [familiar thing] is actually [unexpected deeper truth]?\"",
+        "why": "Reframes something everyday into something profound -- makes the viewer see their world differently",
+        "examples": [
+          "Do you know that GPS would fail within hours without Einstein's relativity corrections?",
+          "Do you know that the atoms in your body were forged inside dying stars?"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Do you know + Unsolved mystery",
+        "template": "\"Do you know that [prestigious scientists] still can't explain [phenomenon]? Here's what we know so far.\"",
+        "why": "Positions the viewer at the edge of human knowledge -- they feel like insiders to an ongoing mystery",
+        "examples": [
+          "Do you know physicists still can't find 95% of the universe? They call it dark matter and dark energy.",
+          "Do you know we still don't know why we sleep? Every theory has holes."
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Do you know + Earthbound alien",
+        "template": "\"Do you know that [organism/phenomenon] on Earth already does [sci-fi thing]? [Bridge to real science].\"",
+        "why": "Grounds sci-fi concepts in reality -- makes the viewer realize the future is already here in nature",
+        "examples": [
+          "Do you know octopuses edit their own RNA? It's something almost no other animal can do.",
+          "Do you know there's a jellyfish that can reverse its own aging? Scientists are studying how."
+        ]
+      }
+    ],
+    "flow": [
+      {
+        "label": "Hook",
+        "time": "0-5s",
+        "purpose": "A 'Do you know...' question with a genuinely surprising, accurate fact",
+        "viewer": "Wait, really? I had no idea..."
+      },
+      {
+        "label": "Story",
+        "time": "5-25s",
+        "purpose": "The real science or history behind it: who discovered it, what experiment proved it, what was observed",
+        "viewer": "Okay this is real -- tell me more"
+      },
+      {
+        "label": "Transition",
+        "time": "25-30s",
+        "purpose": "Pivot from the specific fact to its bigger, stranger implication",
+        "viewer": "Wait, it goes even deeper?"
+      },
+      {
+        "label": "Insight",
+        "time": "30-45s",
+        "purpose": "The sci-fi-level implication grounded in real science -- what it means for the universe, life, or our future",
+        "viewer": "My mind is blown but this is actually real"
+      },
+      {
+        "label": "Lesson",
+        "time": "45-55s",
+        "purpose": "A reflective takeaway that reframes how the viewer sees reality",
+        "viewer": "I'll never look at this the same way"
+      },
+      {
+        "label": "CTA",
+        "time": "55-60s",
+        "purpose": "Content is complete. Invite them to explore more",
+        "viewer": "I need more of this"
+      }
+    ],
+    "transitions": [
+      {
+        "type": "Scale shift",
+        "example": "Now imagine what happens when you scale this up...",
+        "when": "The specific fact has a much larger cosmic implication"
+      },
+      {
+        "type": "Unsettling implication",
+        "example": "And that raises a question no one can answer yet...",
+        "when": "The science leads to an open mystery"
+      },
+      {
+        "type": "Plot twist",
+        "example": "But what's truly strange is what happened next...",
+        "when": "The discovery led somewhere unexpected"
+      },
+      {
+        "type": "Hidden connection",
+        "example": "And this connects to something you experience every day...",
+        "when": "An abstract concept has a tangible everyday effect"
+      },
+      {
+        "type": "Debate opener",
+        "example": "Most dismissed it. Then the evidence started piling up...",
+        "when": "A controversial idea gained scientific support"
+      },
+      {
+        "type": "Existential pivot",
+        "example": "But the real question isn't how. It's what it means for us...",
+        "when": "The science has philosophical implications for humanity"
+      }
+    ],
+    "rules": [
+      "Every hook starts with 'Do you know...'",
+      "All claims must be factually accurate and based on real science",
+      "Clearly distinguish established science from speculative theory",
+      "~150-170 words total for 60 seconds",
+      "New visual on screen every 3-5 seconds",
+      "Present tense when possible",
+      "8-12 words per sentence, never longer than 18",
+      "No filler words (basically, actually, you see)",
+      "Ground sci-fi implications in real, published research",
+      "Never overstate -- use 'some scientists suggest' not 'scientists have proven' for speculative ideas",
+      "Inspire wonder, not fear -- even dark topics should leave the viewer thinking, not anxious"
+    ],
+    "ethics": [
+      "Is the hook factually accurate? Can I cite a real source for this claim?",
+      "Am I distinguishing between established science and speculative theory?",
+      "Would a scientist in this field feel fairly represented by how I framed their work?",
+      "Am I inspiring curiosity, not manufacturing fear or anxiety?",
+      "Does the lesson leave the viewer with wonder, not dread?",
+      "Am I honest about what we don't know, rather than presenting speculation as fact?"
+    ]
+  }
+}

@@ -1,11 +1,13 @@
 import { useState, useRef } from "react";
-import contentData from "./content.json";
+import layerContentData from "./content.json";
+import slideContentData from "./slidefact-content.json";
 
-// ── LOAD DATA FROM JSON ──────────────────────────────
-const guide = contentData.guide;
-const references = contentData.references;
+const channelData = {
+  layer: layerContentData,
+  slide: slideContentData
+};
 
-const pColors = { "🧠":{bg:"#F5F3FF",t:"#5B21B6",l:"#EDE9FE"}, "📣":{bg:"#EFF6FF",t:"#1E40AF",l:"#DBEAFE"}, "🤖":{bg:"#FFF7ED",t:"#9A3412",l:"#FFEDD5"}, "⚙️":{bg:"#F0FDF4",t:"#166534",l:"#DCFCE7"} };
+const pColors = { "🧠":{bg:"#F5F3FF",t:"#5B21B6",l:"#EDE9FE"}, "📣":{bg:"#EFF6FF",t:"#1E40AF",l:"#DBEAFE"}, "🤖":{bg:"#FFF7ED",t:"#9A3412",l:"#FFEDD5"}, "⚙️":{bg:"#F0FDF4",t:"#166534",l:"#DCFCE7"}, "🔮":{bg:"#FDF4FF",t:"#7E22CE",l:"#FAE8FF"}, "🕵️":{bg:"#FFF1F2",t:"#9F1239",l:"#FFE4E6"}, "🔬":{bg:"#F0FDFA",t:"#115E59",l:"#CCFBF1"} };
 const sMeta = { hook:{label:"Hook",time:"0-5s",color:"#dc2626"}, story:{label:"Story",time:"5-25s",color:"#d97706"}, transition:{label:"Transition",time:"25-30s",color:"#7c3aed"}, insight:{label:"Insight",time:"30-45s",color:"#2563eb"}, lesson:{label:"Lesson",time:"45-55s",color:"#059669"} };
 const sKeys = ["hook","story","transition","insight","lesson"];
 const flowColors = ["#dc2626","#d97706","#7c3aed","#2563eb","#059669","#6b7280"];
@@ -62,9 +64,12 @@ function TagList({ tags }) {
 }
 
 // ── APP ───────────────────────────────────────────────
-function App() {
-  const [eps, setEps] = useState(contentData.episodes);
-  const [sparks, setSparks] = useState(contentData.sparks);
+function ChannelApp({ config, onHome }) {
+  const cData = channelData[config.id];
+  const guide = cData.guide;
+  const references = cData.references;
+  const [eps, setEps] = useState(cData.episodes);
+  const [sparks, setSparks] = useState(cData.sparks);
   const [view, setView] = useState("calendar");
   const [selIdx, setSelIdx] = useState(null);
   const [filter, setFilter] = useState("all");
@@ -106,9 +111,12 @@ function App() {
     const ep = eps[idx];
     setLoading(`${idx}-${field}`);
     try {
-      const sys = `You rewrite one section of a 60-second marketing video script for "Layer by Layer." Brand-story format: Hook > Story > Transition > Insight > Lesson. Concept demonstrated through a real brand BEFORE being named. All claims factually accurate. Frame as understanding people, never manipulation. Short sentences, 8-12 words avg, max 18. Present tense.`;
+      const sys = config.id === "slide"
+        ? `You rewrite one section of a 60-second "Slide Fact" video script. Format: Hook (starts with "Do you know...") > Story > Transition > Insight > Lesson. Topics: mysteries, conspiracy theories, science knowledge. All claims factually accurate. Distinguish established science from speculation. Inspire wonder, not fear. Short sentences, 8-12 words avg, max 18. Present tense.`
+        : `You rewrite one section of a 60-second marketing video script for "${config.name}." Brand-story format: Hook > Story > Transition > Insight > Lesson. Concept demonstrated through a real brand BEFORE being named. All claims factually accurate. Frame as understanding people, never manipulation. Short sentences, 8-12 words avg, max 18. Present tense.`;
       const extra = userPrompt ? `\n\nUser instruction: ${userPrompt}` : "";
-      const msg = `Episode ${ep.ep}: "${ep.concept}" using ${ep.brand}.\nCurrent ${field}: "${ep[field]}"\nFull context -- hook: "${ep.hook}" | story: "${ep.story}" | transition: "${ep.transition}" | insight: "${ep.insight}" | lesson: "${ep.lesson}"${extra}\n\nRewrite ONLY the ${field}. Return ONLY the rewritten text.`;
+      const topicLabel = config.id === "slide" ? `about "${ep.concept}"` : `"${ep.concept}" using ${ep.brand}`;
+      const msg = `Episode ${ep.ep}: ${topicLabel}.\nCurrent ${field}: "${ep[field]}"\nFull context -- hook: "${ep.hook}" | story: "${ep.story}" | transition: "${ep.transition}" | insight: "${ep.insight}" | lesson: "${ep.lesson}"${extra}\n\nRewrite ONLY the ${field}. Return ONLY the rewritten text.`;
       const res = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ model: "claude-sonnet-4-20250514", max_tokens: 1000, system: sys, messages: [{ role: "user", content: msg }] })
@@ -174,7 +182,8 @@ function App() {
     <div style={{ fontFamily:'"Georgia","Times New Roman",serif', color:"#1a1a1a", maxWidth:680, margin:"0 auto", padding:"40px 24px" }}>
       {/* Header */}
       <div style={{ marginBottom:32, borderBottom:"1px solid #e5e5e5", paddingBottom:20 }}>
-        <h1 style={{ fontSize:26, fontWeight:400, letterSpacing:"-0.02em", margin:0 }}>Layer by Layer</h1>
+        <button onClick={onHome} style={{ border:"none", background:"none", cursor:"pointer", fontSize:12, fontFamily:"sans-serif", color:"#999", padding:0, marginBottom:16 }}>&#8592; Back to Home</button>
+        <h1 style={{ fontSize:26, fontWeight:400, letterSpacing:"-0.02em", margin:0 }}>{config.name}</h1>
         <p style={{ fontSize:13, color:"#888", margin:"6px 0 0", fontFamily:"sans-serif" }}>Content Calendar + Script Guide | Fact-checked | Editable + AI Rewrite + Undo/Redo</p>
         {/* Pipeline summary */}
         <div style={{ display:"flex", gap:12, marginTop:12, flexWrap:"wrap" }}>
@@ -228,7 +237,7 @@ function App() {
       {/* ── CALENDAR LIST ── */}
       {view==="calendar" && selIdx===null && (<div>
         <div style={{ display:"flex", gap:6, marginBottom:12, flexWrap:"wrap" }}>
-          {[{k:"all",l:"All"},{k:"🧠",l:"🧠 Psych"},{k:"📣",l:"📣 Strategy"},{k:"🤖",l:"🤖 AI"},{k:"⚙️",l:"⚙️ Auto"}].map(f => (
+          {(config.id === "slide" ? [{k:"all",l:"All"},{k:"🔮",l:"🔮 Mystery"},{k:"🕵️",l:"🕵️ Conspiracy"},{k:"🔬",l:"🔬 Science"}] : [{k:"all",l:"All"},{k:"🧠",l:"🧠 Psych"},{k:"📣",l:"📣 Strategy"},{k:"🤖",l:"🤖 AI"},{k:"⚙️",l:"⚙️ Auto"}]).map(f => (
             <button key={f.k} onClick={() => setFilter(f.k)} style={{ padding:"5px 12px", fontSize:12, fontFamily:"sans-serif", border:filter===f.k?"1px solid #1a1a1a":"1px solid #ddd", borderRadius:16, background:filter===f.k?"#1a1a1a":"#fff", color:filter===f.k?"#fff":"#666", cursor:"pointer" }}>{f.l}</button>
           ))}
         </div>
@@ -273,8 +282,8 @@ function App() {
           {/* Editable meta fields */}
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, marginBottom:12 }}>
             <div>
-              <label style={{ fontSize:10, fontFamily:"sans-serif", color:"#aaa", textTransform:"uppercase", letterSpacing:"0.04em" }}>Brand</label>
-              <input value={selEp.brand || ""} onChange={e => updateField(selIdx, "brand", e.target.value)} placeholder="e.g. Nike - Just Do It" style={{ width:"100%", fontSize:13, fontFamily:"sans-serif", padding:"6px 8px", border:"1px solid #eee", borderRadius:4, background:"#fafafa", boxSizing:"border-box" }} />
+              <label style={{ fontSize:10, fontFamily:"sans-serif", color:"#aaa", textTransform:"uppercase", letterSpacing:"0.04em" }}>{config.id === "slide" ? "Topic" : "Brand"}</label>
+              <input value={selEp.brand || ""} onChange={e => updateField(selIdx, "brand", e.target.value)} placeholder={config.id === "slide" ? "e.g. Quantum physics" : "e.g. Nike - Just Do It"} style={{ width:"100%", fontSize:13, fontFamily:"sans-serif", padding:"6px 8px", border:"1px solid #eee", borderRadius:4, background:"#fafafa", boxSizing:"border-box" }} />
             </div>
             <div>
               <label style={{ fontSize:10, fontFamily:"sans-serif", color:"#aaa", textTransform:"uppercase", letterSpacing:"0.04em" }}>Concept</label>
@@ -284,12 +293,18 @@ function App() {
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:8, marginBottom:12 }}>
             <div>
               <label style={{ fontSize:10, fontFamily:"sans-serif", color:"#aaa", textTransform:"uppercase", letterSpacing:"0.04em" }}>Pillar</label>
-              <select value={selEp.pillar || ""} onChange={e => { const p = e.target.value; const names = {"🧠":"Consumer Psychology","📣":"Marketing Strategy","🤖":"AI in Marketing","⚙️":"Workflow Automation"}; const next = [...eps]; next[selIdx] = { ...next[selIdx], pillar: p || null, pillarName: names[p] || null }; setEps(next); }} style={{ width:"100%", fontSize:12, fontFamily:"sans-serif", padding:"6px 8px", border:"1px solid #eee", borderRadius:4, background:"#fafafa" }}>
+              <select value={selEp.pillar || ""} onChange={e => { const p = e.target.value; const names = config.id === "slide" ? {"🔮":"Mystery","🕵️":"Conspiracy Theory","🔬":"Science Knowledge"} : {"🧠":"Consumer Psychology","📣":"Marketing Strategy","🤖":"AI in Marketing","⚙️":"Workflow Automation"}; const next = [...eps]; next[selIdx] = { ...next[selIdx], pillar: p || null, pillarName: names[p] || null }; setEps(next); }} style={{ width:"100%", fontSize:12, fontFamily:"sans-serif", padding:"6px 8px", border:"1px solid #eee", borderRadius:4, background:"#fafafa" }}>
                 <option value="">-- pick --</option>
-                <option value="🧠">🧠 Consumer Psychology</option>
-                <option value="📣">📣 Marketing Strategy</option>
-                <option value="🤖">🤖 AI in Marketing</option>
-                <option value="⚙️">⚙️ Workflow Automation</option>
+                {config.id === "slide" ? (<>
+                  <option value="🔮">🔮 Mystery</option>
+                  <option value="🕵️">🕵️ Conspiracy Theory</option>
+                  <option value="🔬">🔬 Science Knowledge</option>
+                </>) : (<>
+                  <option value="🧠">🧠 Consumer Psychology</option>
+                  <option value="📣">📣 Marketing Strategy</option>
+                  <option value="🤖">🤖 AI in Marketing</option>
+                  <option value="⚙️">⚙️ Workflow Automation</option>
+                </>)}
               </select>
             </div>
             <div>
@@ -419,6 +434,35 @@ function App() {
       </div>)}
     </div>
   );
+}
+
+const configs = {
+  layer: { name: "Layer by Layer", id: "layer" },
+  slide: { name: "Slide Fact", id: "slide" }
+};
+
+function Home({ onSelect }) {
+  return (
+    <div style={{ fontFamily:'"Georgia","Times New Roman",serif', color:"#1a1a1a", maxWidth:680, margin:"0 auto", padding:"80px 24px", textAlign:"center" }}>
+      <h1 style={{ fontSize:32, fontWeight:400, marginBottom:16, letterSpacing:"-0.02em" }}>Content Hub</h1>
+      <p style={{ fontSize:15, color:"#666", fontFamily:"sans-serif", marginBottom:48 }}>Select a channel to manage its content.</p>
+      
+      <div style={{ display:"grid", gap:16, maxWidth:320, margin:"0 auto" }}>
+        <button onClick={() => onSelect('layer')} style={{ padding:"20px", fontSize:16, fontFamily:"sans-serif", fontWeight:600, border:"1px solid #e5e5e5", borderRadius:12, background:"#fff", cursor:"pointer", outline:"none", transition:"all 0.2s ease" }}>
+          Layer by Layer
+        </button>
+        <button onClick={() => onSelect('slide')} style={{ padding:"20px", fontSize:16, fontFamily:"sans-serif", fontWeight:600, border:"1px solid #e5e5e5", borderRadius:12, background:"#fff", cursor:"pointer", outline:"none", transition:"all 0.2s ease" }}>
+          Slide Fact
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [channel, setChannel] = useState("home");
+  if (channel === "home") return <Home onSelect={setChannel} />;
+  return <ChannelApp key={channel} config={configs[channel]} onHome={() => setChannel("home")} />;
 }
 
 export default App;
